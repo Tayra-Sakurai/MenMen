@@ -1,4 +1,4 @@
-# README File Template
+# MenMen
 
 Welcome to MenMen!
 
