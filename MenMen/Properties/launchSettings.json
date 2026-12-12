@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "MenMen (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "MenMen (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}

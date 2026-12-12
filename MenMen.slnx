@@ -9,4 +9,11 @@
     <File Path=".editorconfig" />
     <File Path="nuget.config" />
   </Folder>
+  <Project Path="MenMen/MenMen.csproj" Id="bafd469b-b49c-4014-988b-35c4a12a5444">
+    <Platform Solution="*|ARM64" Project="ARM64" />
+    <Platform Solution="*|x64" Project="x64" />
+    <Platform Solution="*|x86" Project="x86" />
+    <Deploy />
+  </Project>
+  <Project Path="Purirun/Purirun.csproj" Id="96388ac5-a570-40a7-85f3-ee3dc55c8aa2" />
 </Solution>
