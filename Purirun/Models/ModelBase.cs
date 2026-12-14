@@ -11,6 +11,6 @@ namespace Purirun.Models
     {
         public int Id { get; set; }
         public string Name { get; set; } = string.Empty;
-        public float[]? Vector { get; set; }
+        public float[] Vector { get; set; } = new float[128];
     }
 }

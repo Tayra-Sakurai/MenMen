@@ -1,12 +1,23 @@
 ﻿// SPDX-FileCopyrighText: 2026 Tayra Sakurai
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+using CommunityToolkit.Mvvm.DependencyInjection;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.AI;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.ML;
+using Microsoft.ML;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Data;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Navigation;
+using OllamaSharp;
+using Purirun.Configs;
+using Purirun.Contexts;
+using Purirun.ML;
+using Purirun.Models;
 
 // To learn more about WinUI, the WinUI project structure,
 // and more about our project templates, see: http://aka.ms/winui-project-info.
@@ -27,6 +38,8 @@ namespace MenMen
         public App()
         {
             InitializeComponent();
+
+            Ioc.Default.ConfigureServices(GetService());
         }
 
         /// <summary>
@@ -37,6 +50,30 @@ namespace MenMen
         {
             _window = new MainWindow();
             _window.Activate();
+        }
+
+        private static IServiceProvider GetService()
+        {
+            ServiceCollection services = new();
+
+            services.AddEmbeddingGenerator(
+                new OllamaApiClient(
+                    new Uri("http://localhost:11434"),
+                    "qwen3-embedding:8b")).ConfigureOptions(options =>
+                    options.Dimensions = 128);
+
+            services.AddDbContextFactory<PurirunContext>(
+                optionsBuilder => optionsBuilder.UseSqlite(
+                    $"Data Source={Path.Combine(Microsoft.Windows.Storage.ApplicationData.GetDefault().LocalPath, "Purirun.sqlite3")}"));
+
+            services.AddSingleton<MLContext>();
+
+            services.AddSingleton<PurirunOnnxModelLoader>(
+                sp => new(sp.GetRequiredService<MLContext>(), PathsConfig.OnnxFilePath, "model"));
+
+            services.AddPredictionEnginePool<OnnxInput, OnnxOutput>();
+
+            return services.BuildServiceProvider();
         }
     }
 }
