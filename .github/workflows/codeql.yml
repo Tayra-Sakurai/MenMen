@@ -96,6 +96,7 @@ jobs:
 
     - name: Run manual build steps 3
       shell: pwsh
+      if: matrix.build-mode == 'manual'
       run: |
         msbuild MenMen.slnx /t:Restore /p:Platform=x64
         msbuild MenMen.slnx /t:Rebuild /p:Platform=x64 /p:UseSharedCompilation=false
