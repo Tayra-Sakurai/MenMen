@@ -5,6 +5,8 @@ using MenMen.Pages;
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using System.Diagnostics;
+using Windows.Storage;
 
 // To learn more about WinUI, the WinUI project structure,
 // and more about our project templates, see: http://aka.ms/winui-project-info.
@@ -21,6 +23,26 @@ namespace MenMen
             SetTitleBar(AppTitleBar);
             AppWindow.TitleBar.PreferredHeightOption = TitleBarHeightOption.Tall;
             AppWindow.SetIcon("Assets/AppIcon.ico");
+
+            Closed += MainWindow_Closed;
+        }
+
+        private async void MainWindow_Closed(object sender, WindowEventArgs args)
+        {
+            StorageFile exeFile = await StorageFile.GetFileFromApplicationUriAsync(new("ms-appx:///Assets/Engine/cli.exe"));
+
+            ProcessStartInfo startInfo = new()
+            {
+                FileName = exeFile.Path,
+                UseShellExecute = true,
+            };
+
+            Process process = new()
+            {
+                StartInfo = startInfo,
+            };
+
+            process.Start();
         }
 
         private void TitleBar_PaneToggleRequested(TitleBar sender, object args)

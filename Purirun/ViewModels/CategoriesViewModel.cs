@@ -5,6 +5,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using CommunityToolkit.Mvvm.Messaging;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.ChangeTracking;
 using Purirun.Contexts;
 using Purirun.Messages;
 using Purirun.Models;
@@ -27,6 +28,10 @@ namespace Purirun.ViewModels
 
         public ObservableCollection<Category> Categories { get; } = [];
 
+        [ObservableProperty]
+        [NotifyCanExecuteChangedFor(nameof(InvokeCommand))]
+        public partial Category? Category { get; set; }
+
         [RelayCommand(AllowConcurrentExecutions = false)]
         public async Task LoadAsync()
         {
@@ -42,12 +47,32 @@ namespace Purirun.ViewModels
                 Categories.Add(category);
         }
 
-        public void Receive(CategoryUpdatedMessage message)
+        [RelayCommand(CanExecute = nameof(CanInvoke))]
+        private void Invoke()
+        {
+            if (Category is null)
+                return;
+
+            WeakReferenceMessenger.Default.Send(new CategoryInvokedMessage(Category));
+        }
+
+        private bool CanInvoke()
+        {
+            return Category is not null;
+        }
+
+        public async void Receive(CategoryUpdatedMessage message)
         {
             Category? oldValue = Categories.FirstOrDefault(c => c.Id == message.Value.Id);
             if (oldValue != null)
             {
                 int index = Categories.IndexOf(oldValue);
+                using (PurirunContext context = await factory.CreateDbContextAsync())
+                {
+                    EntityEntry<Category> entry = context.Attach(message.Value);
+                    await entry.Reference(c => c.Parent)
+                        .LoadAsync();
+                }
                 Categories[index] = message.Value;
             }
             else
