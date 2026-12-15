@@ -98,8 +98,8 @@ jobs:
       shell: pwsh
       if: matrix.build-mode == 'manual'
       run: |
-        msbuild MenMen.slnx /t:Restore /p:Platform=x64
-        msbuild MenMen.slnx /t:Rebuild /p:Platform=x64 /p:UseSharedCompilation=false
+        msbuild MenMen.slnx /t:Restore /p:Platform=x64 /p:Configuration=Release
+        msbuild MenMen.slnx /t:Rebuild /p:Platform=x64 /p:UseSharedCompilation=false /p:Configuration=Release
 
     - name: Perform CodeQL Analysis
       uses: github/codeql-action/analyze@v4
