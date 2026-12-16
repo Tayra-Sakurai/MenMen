@@ -52,6 +52,7 @@ namespace Purirun.ViewModels
                 context.Categories
                 .Include(c => c.Parent)
                 .Where(c => c.IsExpense == IsExpense)
+                .AsNoTracking()
                 .AsAsyncEnumerable())
                 Categories.Add(category);
         }

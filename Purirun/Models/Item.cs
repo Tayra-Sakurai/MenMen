@@ -14,5 +14,6 @@ namespace Purirun.Models
         public int PaymentMethodId { get; set; }
         public FinancialStatus? PaymentMethod { get; set; }
         public double Amount { get; set; } = 0d;
+        public double PositiveAmount => Math.Abs(Amount);
     }
 }

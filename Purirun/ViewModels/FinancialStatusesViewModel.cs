@@ -38,7 +38,10 @@ namespace Purirun.ViewModels
 
             await foreach (
                 FinancialStatus financialStatus in
-                context.FinancialStatuses)
+                context.FinancialStatuses
+                .Include(fs => fs.Items)
+                .AsNoTracking()
+                .AsAsyncEnumerable())
                 FinancialStatuses.Add(financialStatus);
         }
 

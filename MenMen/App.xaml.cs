@@ -19,6 +19,7 @@ using Purirun.Contexts;
 using Purirun.Extensions;
 using Purirun.ML;
 using Purirun.Models;
+using Purirun.ViewModels;
 
 // To learn more about WinUI, the WinUI project structure,
 // and more about our project templates, see: http://aka.ms/winui-project-info.
@@ -77,7 +78,15 @@ namespace MenMen
                         PathsConfig.OnnxFilePath,
                         new string[] { "input" },
                         new string[] { "output" });
+                services.AddSingleton<IMachineLearningService<Category, Item>, PurirunMachineLearningService>();
             }
+
+            services.AddSingleton<IDataEntryService, PurirunDataEntryService>();
+
+            services.AddTransient<CategoriesViewModel>();
+            services.AddTransient<CategoryViewModel>();
+            services.AddTransient<FinancialStatusesViewModel>();
+            services.AddTransient<FinancialStatusViewModel>();
 
             return services.BuildServiceProvider();
         }

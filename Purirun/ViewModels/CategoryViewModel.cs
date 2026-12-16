@@ -8,6 +8,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.AI;
 using Purirun.Contexts;
 using Purirun.Messages;
+using Purirun.ML;
 using Purirun.Models;
 using System;
 using System.Collections.Generic;
@@ -21,13 +22,15 @@ namespace Purirun.ViewModels
     {
         private readonly IDbContextFactory<PurirunContext> dbContextFactory;
         private readonly IEmbeddingGenerator<string, Embedding<float>> embeddingGenerator;
+        private readonly IDataEntryService dataEntryService;
         private Category category;
 
-        public CategoryViewModel(IDbContextFactory<PurirunContext> dbContextFactory, IEmbeddingGenerator<string, Embedding<float>> embeddingGenerator, IMessenger messenger)
+        public CategoryViewModel(IDbContextFactory<PurirunContext> dbContextFactory, IEmbeddingGenerator<string, Embedding<float>> embeddingGenerator, IDataEntryService dataEntryService, IMessenger messenger)
         {
             Messenger = messenger;
             this.dbContextFactory = dbContextFactory;
             this.embeddingGenerator = embeddingGenerator;
+            this.dataEntryService = dataEntryService;
             category = new();
 
             ErrorsChanged += CategoryViewModel_ErrorsChanged;
@@ -35,11 +38,11 @@ namespace Purirun.ViewModels
 
         private void CategoryViewModel_ErrorsChanged(object? sender, System.ComponentModel.DataErrorsChangedEventArgs e)
         {
-            throw new NotImplementedException();
+            SaveCommand.NotifyCanExecuteChanged();
         }
 
-        public CategoryViewModel(IDbContextFactory<PurirunContext> dbContextFactory, IEmbeddingGenerator<string, Embedding<float>> embeddingGenerator)
-            : this(dbContextFactory, embeddingGenerator, WeakReferenceMessenger.Default)
+        public CategoryViewModel(IDbContextFactory<PurirunContext> dbContextFactory, IEmbeddingGenerator<string, Embedding<float>> embeddingGenerator, IDataEntryService dataEntryService)
+            : this(dbContextFactory, embeddingGenerator, dataEntryService, WeakReferenceMessenger.Default)
         { }
 
         [Required]
@@ -66,6 +69,7 @@ namespace Purirun.ViewModels
                 context.Update(category);
                 await context.SaveChangesAsync();
             }
+            await dataEntryService.UpdateConfigAsync();
 
             WeakReferenceMessenger.Default.Send(new CategoryUpdatedMessage(category));
         }
