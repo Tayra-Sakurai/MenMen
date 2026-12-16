@@ -11,7 +11,6 @@ namespace Purirun.ML
         where TClass : class
         where TData : class
     {
-        Task AddBatchAsync(TClass category, TData data, CancellationToken cancellationToken = default);
-        Task<TClass> PredictAsync(TData data, CancellationToken cancellationToken = default);
+        Task<IList<TClass>> PredictAsync(TData data, CancellationToken cancellationToken = default);
     }
 }

@@ -9,5 +9,7 @@ namespace Purirun.Models
 {
     public class FinancialStatus : ModelBase
     {
+        public ICollection<Item> Items { get; } = new HashSet<Item>();
+        public double Remainder => Items.Sum(item => item.Amount);
     }
 }

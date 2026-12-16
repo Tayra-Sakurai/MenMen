@@ -55,6 +55,9 @@ namespace Purirun.ViewModels
             if (HasErrors)
                 return;
 
+            Embedding<float> embedding = await embeddingGenerator.GenerateAsync(Name);
+            category.Vector = embedding.Vector.ToArray();
+
             using (PurirunContext context = await dbContextFactory.CreateDbContextAsync())
             {
                 category.Parent = null;

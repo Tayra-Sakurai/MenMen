@@ -27,29 +27,23 @@ namespace Purirun.ML
 
         private async Task LoadConfigAsync()
         {
+            if (!File.Exists(PathsConfig.ConfigFilePath))
+            {
+                await using FileStream fStream = File.Create(PathsConfig.ConfigFilePath);
+                config = new();
+                await JsonSerializer.SerializeAsync(fStream, config);
+                return;
+            }
             await using Stream stream = File.Open(PathsConfig.ConfigFilePath, FileMode.Open);
             config = await JsonSerializer.DeserializeAsync<PurirunConfig>(stream);
         }
 
-        public Task<Category> PredictAsync(Item data, CancellationToken cancellationToken = default)
+        public async Task<IList<Category>> PredictAsync(Item data, CancellationToken cancellationToken = default)
         {
-            return GetCategoryAsync(data).WaitAsync(cancellationToken);
+            return await GetCategoryAsync(data).WaitAsync(cancellationToken);
         }
 
-        public async Task AddBatchAsync(Category category, Item data, CancellationToken cancellationToken = default)
-        {
-            await using Stream stream = File.Open(PathsConfig.DataFilePath, FileMode.Append);
-            ItemCategory itemCategory = new()
-            {
-                Category = category.Id,
-                Item = data.Vector,
-            };
-            await JsonSerializer.SerializeAsync(stream, itemCategory);
-            byte[] newLine = Encoding.UTF8.GetBytes("\r\n");
-            await stream.WriteAsync(newLine, 0, newLine.Length);
-        }
-
-        private async Task<Category> GetCategoryAsync(Item data)
+        private async Task<List<Category>> GetCategoryAsync(Item data)
         {
             using PurirunContext purirunContext = await dbContextFactory.CreateDbContextAsync();
             OnnxInput inputWrapper = new()
@@ -62,16 +56,23 @@ namespace Purirun.ML
                 await LoadConfigAsync();
 
             float[] softmax = Softmax(output.Logit);
-            int rank1Class = softmax.IndexOf(softmax.Max());
 
-            if (config is not null && rank1Class >= 0)
+            IEnumerable<int> values =
+                softmax
+                    .Zip(config!.Categories)
+                    .OrderByDescending(a => a.First)
+                    .Select(a => a.Second);
+
+            List<Category> suggestedCategories = [];
+
+            foreach (int cid in values)
             {
-                int categoryId = config.Categories[rank1Class];
-
-                return await purirunContext.Set<Category>().FindAsync(categoryId) ?? throw new InvalidOperationException("No matching category has been found.");
+                Category? category = await purirunContext.Categories.SingleOrDefaultAsync(c => c.Id == cid);
+                if (category is not null)
+                    suggestedCategories.Add(category);
             }
 
-            throw new InvalidOperationException("No valid value was found.");
+            return suggestedCategories;
         }
 
         private static float[] Softmax(float[] logit)

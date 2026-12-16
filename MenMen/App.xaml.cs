@@ -16,6 +16,7 @@ using Microsoft.UI.Xaml.Navigation;
 using OllamaSharp;
 using Purirun.Configs;
 using Purirun.Contexts;
+using Purirun.Extensions;
 using Purirun.ML;
 using Purirun.Models;
 
@@ -59,19 +60,24 @@ namespace MenMen
             services.AddEmbeddingGenerator(
                 new OllamaApiClient(
                     new Uri("http://localhost:11434"),
-                    "qwen3-embedding:8b")).ConfigureOptions(options =>
-                    options.Dimensions = 128);
+                    "qwen3-embedding:8b"))
+                .ConfigureOptions(options =>
+                {
+                    options.Dimensions = 128;
+                });
 
             services.AddDbContextFactory<PurirunContext>(
                 optionsBuilder => optionsBuilder.UseSqlite(
                     $"Data Source={Path.Combine(Microsoft.Windows.Storage.ApplicationData.GetDefault().LocalPath, "Purirun.sqlite3")}"));
 
-            services.AddSingleton<MLContext>();
-
-            services.AddSingleton<PurirunOnnxModelLoader>(
-                sp => new(sp.GetRequiredService<MLContext>(), PathsConfig.OnnxFilePath, "model"));
-
-            services.AddPredictionEnginePool<OnnxInput, OnnxOutput>();
+            if (File.Exists(PathsConfig.OnnxFilePath))
+            {
+                services.AddPredictionEnginePool<OnnxInput, OnnxOutput>()
+                    .FromOnnxFile(
+                        PathsConfig.OnnxFilePath,
+                        new string[] { "input" },
+                        new string[] { "output" });
+            }
 
             return services.BuildServiceProvider();
         }

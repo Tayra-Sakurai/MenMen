@@ -32,6 +32,14 @@ namespace Purirun.ViewModels
         [NotifyCanExecuteChangedFor(nameof(InvokeCommand))]
         public partial Category? Category { get; set; }
 
+        [ObservableProperty]
+        public partial bool IsExpense { get; set; } = false;
+
+        partial async void OnIsExpenseChanged(bool value)
+        {
+            await LoadAsync();
+        }
+
         [RelayCommand(AllowConcurrentExecutions = false)]
         public async Task LoadAsync()
         {
@@ -43,6 +51,7 @@ namespace Purirun.ViewModels
                 Category category in
                 context.Categories
                 .Include(c => c.Parent)
+                .Where(c => c.IsExpense == IsExpense)
                 .AsAsyncEnumerable())
                 Categories.Add(category);
         }
@@ -59,6 +68,17 @@ namespace Purirun.ViewModels
         private bool CanInvoke()
         {
             return Category is not null;
+        }
+
+        [RelayCommand]
+        private void AddAsync()
+        {
+            Category category = new()
+            {
+                IsExpense = IsExpense,
+            };
+
+            WeakReferenceMessenger.Default.Send(new CategoryInvokedMessage(category));
         }
 
         public async void Receive(CategoryUpdatedMessage message)
