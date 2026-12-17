@@ -3,6 +3,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Text;
 
 namespace Purirun.Models
@@ -15,5 +16,9 @@ namespace Purirun.Models
         public FinancialStatus? PaymentMethod { get; set; }
         public double Amount { get; set; } = 0d;
         public double PositiveAmount => Math.Abs(Amount);
+        public DateTime DateTime { get; set; } = DateTime.Now;
+
+        [NotMapped]
+        public bool IsExpense { get; set; } = false;
     }
 }

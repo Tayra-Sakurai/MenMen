@@ -15,7 +15,7 @@ using System.Text;
 
 namespace Purirun.ViewModels
 {
-    public partial class ItemsViewModel : ObservableObject
+    public partial class ItemsViewModel : ObservableRecipient, IRecipient<IsExpenseChangedMessage>
     {
         private readonly IDbContextFactory<PurirunContext> dbContextFactory;
 
@@ -36,6 +36,7 @@ namespace Purirun.ViewModels
         public ObservableCollection<Item> Items { get; } = [];
 
         public ItemsViewModel(IDbContextFactory<PurirunContext> dbContextFactory)
+            : base()
         {
             this.dbContextFactory = dbContextFactory;
         }
@@ -52,7 +53,10 @@ namespace Purirun.ViewModels
                 .Where(i => IsExpense ? i.Amount <= 0d : i.Amount >= 0d)
                 .AsNoTracking()
                 .AsAsyncEnumerable())
+            {
+                item.IsExpense = IsExpense;
                 Items.Add(item);
+            }
 
             Item = null;
         }
@@ -60,7 +64,10 @@ namespace Purirun.ViewModels
         [RelayCommand]
         private void Add()
         {
-            Item item = new();
+            Item item = new()
+            {
+                IsExpense = IsExpense,
+            };
 
             WeakReferenceMessenger.Default.Send(new ItemInvokedMessage(item));
         }
@@ -77,6 +84,11 @@ namespace Purirun.ViewModels
         private bool CanInvoke()
         {
             return Item is not null;
+        }
+
+        public void Receive(IsExpenseChangedMessage message)
+        {
+            IsExpense = message.Value;
         }
     }
 }

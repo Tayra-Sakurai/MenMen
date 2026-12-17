@@ -7,10 +7,9 @@ using System.Text;
 
 namespace Purirun.ML
 {
-    public interface IMachineLearningService<TClass, TData>
-        where TClass : class
+    public interface IMachineLearningService<TKey, TData>
         where TData : class
     {
-        Task<IList<TClass>> PredictAsync(TData data, CancellationToken cancellationToken = default);
+        IList<TKey> Predict(TData data);
     }
 }

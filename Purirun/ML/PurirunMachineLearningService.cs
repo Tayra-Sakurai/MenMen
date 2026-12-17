@@ -13,7 +13,7 @@ using System.Text.Json;
 
 namespace Purirun.ML
 {
-    public class PurirunMachineLearningService : IMachineLearningService<Category, Item>
+    public class PurirunMachineLearningService : IMachineLearningService<int, Item>
     {
         private readonly IDbContextFactory<PurirunContext> dbContextFactory;
         private readonly PredictionEnginePool<OnnxInput, OnnxOutput> predictionEnginePool;
@@ -38,41 +38,27 @@ namespace Purirun.ML
             config = await JsonSerializer.DeserializeAsync<PurirunConfig>(stream);
         }
 
-        public async Task<IList<Category>> PredictAsync(Item data, CancellationToken cancellationToken = default)
+        private void LoadConfig()
         {
-            return await GetCategoryAsync(data).WaitAsync(cancellationToken);
+            LoadConfigAsync().Wait();
         }
 
-        private async Task<List<Category>> GetCategoryAsync(Item data)
+        public IList<int> Predict(Item data)
         {
-            using PurirunContext purirunContext = await dbContextFactory.CreateDbContextAsync();
-            OnnxInput inputWrapper = new()
+            if (config == null)
+                LoadConfig();
+
+            OnnxOutput prediction = predictionEnginePool.Predict(new()
             {
                 Vector = data.Vector,
-            };
-            OnnxOutput output = predictionEnginePool.Predict("model", inputWrapper);
+            });
+            float[] softmax = Softmax(prediction.Logit);
 
-            if (config is null)
-                await LoadConfigAsync();
-
-            float[] softmax = Softmax(output.Logit);
-
-            IEnumerable<int> values =
-                softmax
-                    .Zip(config!.Categories)
-                    .OrderByDescending(a => a.First)
-                    .Select(a => a.Second);
-
-            List<Category> suggestedCategories = [];
-
-            foreach (int cid in values)
-            {
-                Category? category = await purirunContext.Categories.SingleOrDefaultAsync(c => c.Id == cid);
-                if (category is not null)
-                    suggestedCategories.Add(category);
-            }
-
-            return suggestedCategories;
+            return config!.Categories
+                .Zip(softmax)
+                .OrderBy(((int Category, float Probability) pair) => pair.Probability)
+                .Select(((int ctg, float prob) pair) => pair.ctg)
+                .ToList();
         }
 
         private static float[] Softmax(float[] logit)
