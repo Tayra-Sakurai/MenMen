@@ -78,7 +78,7 @@ namespace MenMen
                         PathsConfig.OnnxFilePath,
                         new string[] { "input" },
                         new string[] { "output" });
-                services.AddSingleton<IMachineLearningService<Category, Item>, PurirunMachineLearningService>();
+                services.AddSingleton<IMachineLearningService<int, Item>, PurirunMachineLearningService>();
             }
 
             services.AddSingleton<IDataEntryService, PurirunDataEntryService>();
