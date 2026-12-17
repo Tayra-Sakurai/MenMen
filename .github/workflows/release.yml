@@ -41,7 +41,8 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-artifact@v7
         with:
-          path: MenMen/AppPackages/**
+          path: MenMen/Packages/**
+          name: Packages
 
   release:
     name: Make a release
