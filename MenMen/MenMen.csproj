@@ -115,5 +115,8 @@
     <PackageRequireLicenseAcceptance>True</PackageRequireLicenseAcceptance>
     <DefaultLanguage>ja-JP</DefaultLanguage>
     <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <PackageCertificateThumbprint>809E9FDE3749F3A106FDE3004E1F20B1091440FE</PackageCertificateThumbprint>
+    <PackageCertificateKeyFile>MenMen_TemporaryKey.pfx</PackageCertificateKeyFile>
+    <AppxPackageSigningEnabled>True</AppxPackageSigningEnabled>
   </PropertyGroup>
 </Project>
