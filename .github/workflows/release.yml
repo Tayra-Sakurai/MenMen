@@ -24,6 +24,7 @@ jobs:
     env:
       PROJECT_PATH: MenMen\MenMen.csproj
       PFX_PATH: MenMen/MenMen_TemporaryKey.pfx
+      PFX_FILE: MenMen_TemporaryKey.pfx
     steps:
       - name: Checkout the repository
         uses: actions/checkout@v7
@@ -37,12 +38,13 @@ jobs:
         run: tree /f
 
       - name: Build the App package
-        uses: Tayra-Sakurai/gh-action-build-winui@v1
+        uses: Tayra-Sakurai/gh-action-build-winui@v2
         with:
           dotnet-version: 11.0.x
           target-name: $env:PROJECT_PATH
           pfx-cert: ${{ secrets.WINUI_PFX_CERT }}
           pfx-path: $env:PFX_PATH
+          pfx-file: $env:PFX_FILE
 
       - name: Upload artifact
         uses: actions/upload-artifact@v7
