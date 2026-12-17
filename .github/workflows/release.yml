@@ -18,9 +18,12 @@ jobs:
   build:
     name: Build the App
     runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
     env:
       PROJECT_PATH: MenMen\MenMen.csproj
-      PFX_PATH: MenMen\MenMen_TemporaryKey.pfx
+      PFX_PATH: MenMen/MenMen_TemporaryKey.pfx
     steps:
       - name: Checkout the repository
         uses: actions/checkout@v7
@@ -29,6 +32,9 @@ jobs:
         run: |
           mkdir MenMen/Assets/Engine
           gh release download --repo Tayra-Sakurai/men-men-engine-tayra --dir MenMen/Assets/Engine --pattern "*.exe"
+
+      - name: Check the directory tree
+        run: tree /f
 
       - name: Build the App package
         uses: Tayra-Sakurai/gh-action-build-winui@v1
