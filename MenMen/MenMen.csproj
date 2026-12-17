@@ -17,6 +17,7 @@
   </PropertyGroup>
   <ItemGroup>
     <None Remove="Assets\Engine\cli.exe" />
+    <None Remove="Pages\CategoriesPage.xaml" />
   </ItemGroup>
 
   <ItemGroup>
@@ -89,6 +90,11 @@
     <Content Update="Assets\Engine\cli.exe">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Pages\CategoriesPage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
   </ItemGroup>
 
   <!--
