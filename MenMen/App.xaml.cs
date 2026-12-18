@@ -50,6 +50,11 @@ namespace MenMen
         /// <param name="args">Details about the launch request and process.</param>
         protected override void OnLaunched(Microsoft.UI.Xaml.LaunchActivatedEventArgs args)
         {
+            using (PurirunContext context = Ioc.Default.GetRequiredService<IDbContextFactory<PurirunContext>>().CreateDbContext())
+            {
+                context.Database.Migrate();
+            }
+
             _window = new MainWindow();
             _window.Activate();
         }
@@ -69,7 +74,7 @@ namespace MenMen
 
             services.AddDbContextFactory<PurirunContext>(
                 optionsBuilder => optionsBuilder.UseSqlite(
-                    $"Data Source={Path.Combine(Microsoft.Windows.Storage.ApplicationData.GetDefault().LocalPath, "Purirun.sqlite3")}"));
+                    $"Data Source={Path.Combine(Microsoft.Windows.Storage.ApplicationData.GetDefault().LocalFolder.Path, "Purirun.sqlite3")}"));
 
             if (File.Exists(PathsConfig.OnnxFilePath))
             {
@@ -87,6 +92,8 @@ namespace MenMen
             services.AddTransient<CategoryViewModel>();
             services.AddTransient<FinancialStatusesViewModel>();
             services.AddTransient<FinancialStatusViewModel>();
+            services.AddTransient<ItemsViewModel>();
+            services.AddTransient<ItemViewModel>();
 
             return services.BuildServiceProvider();
         }

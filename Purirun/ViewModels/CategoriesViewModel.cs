@@ -72,7 +72,7 @@ namespace Purirun.ViewModels
         }
 
         [RelayCommand]
-        private void AddAsync()
+        private void Add()
         {
             Category category = new()
             {

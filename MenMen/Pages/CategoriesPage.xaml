@@ -6,6 +6,9 @@
     xmlns:local="using:MenMen.Pages"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:table="using:Microsoft.UI.Xaml.Controls.Tabular"
+    xmlns:models="using:Purirun.Models"
+    xmlns:controls="using:MenMen.Templates"
     mc:Ignorable="d">
 
     <Grid
@@ -22,16 +25,96 @@
             <Grid.RowDefinitions>
                 <RowDefinition Height="*" />
                 <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
 
             <Border>
-                <Grid>
+                <Grid RowSpacing="12">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="*" />
                     </Grid.RowDefinitions>
+
+                    <SelectorBar x:Name="SuperSelector">
+                        <SelectorBarItem x:Uid="Expense" Tag="Expense">
+                            <SelectorBarItem.Icon>
+                                <FontIcon Glyph="&#xEDE2;" />
+                            </SelectorBarItem.Icon>
+                        </SelectorBarItem>
+                        <SelectorBarItem
+                            x:Uid="Income"
+                            IsSelected="True"
+                            Tag="Income">
+                            <SelectorBarItem.Icon>
+                                <FontIcon Glyph="&#xEA52;" />
+                            </SelectorBarItem.Icon>
+                        </SelectorBarItem>
+                    </SelectorBar>
+
+                    <table:TableView
+                        x:Name="SpecialTableView"
+                        Grid.Row="1"
+                        ItemsSource="{x:Bind viewModel.Categories}"
+                        IsReadOnly="True"
+                        CanUserResizeColumns="False"
+                        d:DataContext="{d:DesignInstance Type=models:Category}"
+                        SelectionMode="Single">
+                        <table:TableView.Columns>
+                            <table:TableViewTextColumn
+                                CanSort="False"
+                                Binding="{Binding Id}"
+                                x:Uid="/TableResources/Id"
+                                Width="Auto" />
+                            <table:TableViewTextColumn
+                                SortCycle="AscendingDescendingNone"
+                                SortMemberPath="ParentId"
+                                Binding="{Binding Parent.Name}"
+                                x:Uid="/TableResources/Parent"
+                                Width="Auto" />
+                            <table:TableViewTextColumn
+                                SortMemberPath="Name"
+                                SortCycle="AscendingDescendingNone"
+                                Binding="{Binding Name}"
+                                x:Uid="/TableResources/Name"
+                                Width="*" />
+                        </table:TableView.Columns>
+                    </table:TableView>
                 </Grid>
             </Border>
+
+            <Border Grid.Row="1">
+                <Grid>
+                    <controls:ValidationControl
+                        PropertyName="Name"
+                        NotifyDataErrorInfo="{x:Bind categoryViewModel}">
+                        <TextBox
+                            Text="{x:Bind categoryViewModel.Name, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                            x:Uid="/InputResources/Name" />
+                    </controls:ValidationControl>
+                </Grid>
+            </Border>
+
+            <CommandBar
+                Grid.Row="2"
+                DefaultLabelPosition="Bottom">
+                <AppBarButton
+                    x:Uid="/ButtonResources/Load"
+                    Command="{x:Bind viewModel.LoadCommand}"
+                    Icon="Sync" />
+                <AppBarButton
+                    x:Uid="/ButtonResources/Invoke"
+                    Command="{x:Bind viewModel.InvokeCommand}"
+                    Icon="More" />
+                <AppBarButton
+                    x:Uid="/ButtonResources/Add"
+                    Command="{x:Bind viewModel.AddCommand}"
+                    Icon="Add" />
+                <AppBarSeparator />
+                <AppBarButton
+                    x:Uid="/ButtonResources/Save"
+                    Command="{x:Bind categoryViewModel.SaveCommand}"
+                    Icon="Save" />
+            </CommandBar>
         </Grid>
     </Grid>
 </Page>
