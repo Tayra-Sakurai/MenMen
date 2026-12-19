@@ -20,6 +20,7 @@ using Purirun.Extensions;
 using Purirun.ML;
 using Purirun.Models;
 using Purirun.ViewModels;
+using Windows.Foundation.Collections;
 
 // To learn more about WinUI, the WinUI project structure,
 // and more about our project templates, see: http://aka.ms/winui-project-info.
@@ -50,6 +51,8 @@ namespace MenMen
         /// <param name="args">Details about the launch request and process.</param>
         protected override void OnLaunched(Microsoft.UI.Xaml.LaunchActivatedEventArgs args)
         {
+            EnsureSharedDirectoryCreated();
+
             using (PurirunContext context = Ioc.Default.GetRequiredService<IDbContextFactory<PurirunContext>>().CreateDbContext())
             {
                 context.Database.Migrate();
@@ -96,6 +99,21 @@ namespace MenMen
             services.AddTransient<ItemViewModel>();
 
             return services.BuildServiceProvider();
+        }
+
+        private static void EnsureSharedDirectoryCreated()
+        {
+            IPropertySet settings = Microsoft.Windows.Storage.ApplicationData.GetDefault().LocalSettings.Values;
+            if (settings["Initiated"] is not true)
+            {
+                string[] folders = new string[3] { PathsConfig.ConfigPath, PathsConfig.DataPath, PathsConfig.OnnxPath };
+                foreach (string folder in folders)
+                {
+                    if (Directory.Exists(folder))
+                        continue;
+                    Directory.CreateDirectory(folder);
+                }
+            }
         }
     }
 }

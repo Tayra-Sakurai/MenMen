@@ -233,6 +233,7 @@ namespace Purirun.ViewModels
 
             ReadOnlyMemory<float> readOnlyMemory = await embeddingGenerator.GenerateVectorAsync(Name);
             await dataEntryService.AddBatchAsync(item.CategoryId, Name);
+            await dataEntryService.UpdateConfigAsync();
             item.Vector = readOnlyMemory.ToArray();
 
             using (PurirunContext purirunContext = await dbContextFactory.CreateDbContextAsync())

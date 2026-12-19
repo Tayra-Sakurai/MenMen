@@ -68,7 +68,7 @@
                             <table:TableViewTextColumn
                                 SortCycle="AscendingDescendingNone"
                                 SortMemberPath="ParentId"
-                                Binding="{Binding Parent.Name}"
+                                Binding="{Binding Parent.Name, TargetNullValue=''}"
                                 x:Uid="/TableResources/Parent"
                                 Width="Auto" />
                             <table:TableViewTextColumn

@@ -17,7 +17,7 @@ using System.Text;
 namespace Purirun.ViewModels
 {
     [ObservableRecipient]
-    public partial class FinancialStatusViewModel : ObservableValidator
+    public partial class FinancialStatusViewModel : ObservableValidator, IRecipient<FinancialStatusInvokedMessage>
     {
         private readonly IDbContextFactory<PurirunContext> dbContextFactory;
         private readonly IEmbeddingGenerator<string, Embedding<float>> embeddingGenerator;
@@ -81,6 +81,19 @@ namespace Purirun.ViewModels
             }
 
             WeakReferenceMessenger.Default.Send(new FinancialStatusRemovedMessage(financialStatus));
+        }
+
+        public void InitializeForExistingValue(FinancialStatus financialStatus)
+        {
+            this.financialStatus = financialStatus;
+
+            OnPropertyChanged(nameof(Name));
+            ValidateAllProperties();
+        }
+
+        public void Receive(FinancialStatusInvokedMessage message)
+        {
+            InitializeForExistingValue(message.Value);
         }
     }
 }

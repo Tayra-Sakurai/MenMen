@@ -9,7 +9,7 @@ namespace Purirun.Configs
 {
     public static class PathsConfig
     {
-        public static string ConfigPath => Environment.GetEnvironmentVariable("MEN_MEN_CONFIG_DATA_PATH") ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "MenMen");
+        public static string ConfigPath => Environment.GetEnvironmentVariable("MEN_MEN_CONFIG_DATA_PATH") ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "MenMen");
         public static string ConfigFilePath => Path.Combine(ConfigPath, "config.json");
         public static string DefaultDataPath => Path.Combine(ConfigPath, "data");
         public static string DefaultOnnxPath => Path.Combine(ConfigPath, "onnx");

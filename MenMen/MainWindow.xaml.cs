@@ -74,6 +74,12 @@ namespace MenMen
                     case "categories":
                         NavFrame.Navigate(typeof(CategoriesPage));
                         break;
+                    case "status":
+                        NavFrame.Navigate(typeof(FinancialStatuses));
+                        break;
+                    case "items":
+                        NavFrame.Navigate(typeof(ItemsPage));
+                        break;
                     default:
                         throw new InvalidOperationException($"Unknown navigation item tag: {item.Tag}");
                 }

@@ -33,7 +33,15 @@ namespace Purirun.ViewModels
             }
         }
 
+        [ObservableProperty]
+        public partial FinancialStatus? FinancialStatus { get; set; }
+
+        [ObservableProperty]
+        public partial Category? Category { get; set; }
+
         public ObservableCollection<Item> Items { get; } = [];
+        public ObservableCollection<Category> Categories { get; } = [];
+        public ObservableCollection<FinancialStatus> FinancialStatuses { get; } = [];
 
         public ItemsViewModel(IDbContextFactory<PurirunContext> dbContextFactory)
             : base()
@@ -46,11 +54,16 @@ namespace Purirun.ViewModels
         {
             using PurirunContext purirunContext = await dbContextFactory.CreateDbContextAsync();
             Items.Clear();
+            FinancialStatuses.Clear();
+            Categories.Clear();
 
             await foreach (
                 Item item in
                 purirunContext.Items
                 .Where(i => IsExpense ? i.Amount <= 0d : i.Amount >= 0d)
+                .Include(i => i.PaymentMethod)
+                .Include(i => i.Category)
+                .OrderByDescending(i => i.DateTime)
                 .AsNoTracking()
                 .AsAsyncEnumerable())
             {
@@ -58,7 +71,21 @@ namespace Purirun.ViewModels
                 Items.Add(item);
             }
 
+            await foreach (
+                Category category in
+                purirunContext.Categories
+                .Where(c => c.IsExpense == IsExpense)
+                .AsAsyncEnumerable())
+                Categories.Add(category);
+
+            await foreach (
+                FinancialStatus financialStatus in
+                purirunContext.FinancialStatuses)
+                FinancialStatuses.Add(financialStatus);
+
             Item = null;
+            Category = null;
+            FinancialStatus = null;
         }
 
         [RelayCommand]
@@ -89,6 +116,34 @@ namespace Purirun.ViewModels
         public void Receive(IsExpenseChangedMessage message)
         {
             IsExpense = message.Value;
+        }
+
+        [RelayCommand(AllowConcurrentExecutions = false, CanExecute = nameof(CanFilter))]
+        private async Task FilterAsync()
+        {
+            if (Category is null && FinancialStatus is null)
+                return;
+
+            Category? category = Category;
+            FinancialStatus? financialStatus = FinancialStatus;
+
+            await LoadAsync();
+
+            Item[] items =
+                Items
+                    .Where(i => category is null || category.Id == i.CategoryId)
+                    .Where(item => financialStatus is null || financialStatus.Id == item.PaymentMethodId)
+                    .ToArray();
+
+            Items.Clear();
+
+            foreach (Item item in items)
+                Items.Add(item);
+        }
+
+        private bool CanFilter()
+        {
+            return Category is not null || FinancialStatus is not null;
         }
     }
 }

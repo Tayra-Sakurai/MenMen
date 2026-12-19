@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="MenMen.Pages.FinancialStatuses"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:MenMen.Pages"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:tabular="using:Microsoft.UI.Xaml.Controls.Tabular"
+    xmlns:models="using:Purirun.Models"
+    xmlns:controls="using:MenMen.Templates"
+    mc:Ignorable="d">
+
+    <Grid Padding="24,16" RowSpacing="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Style="{StaticResource TitleTextBlockStyle}" x:Uid="FinancialStatusTitle" />
+
+        <Border Grid.Row="1">
+            <Grid RowSpacing="20">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <tabular:TableView
+                    ItemsSource="{x:Bind financialStatusesViewModel.FinancialStatuses}"
+                    x:Name="SpecialTable"
+                    CanUserResizeColumns="False"
+                    d:DataContext="{d:DesignInstance Type=models:FinancialStatus}"
+                    IsReadOnly="True">
+                    <tabular:TableView.Columns>
+                        <tabular:TableViewTextColumn
+                            x:Uid="/TableResources/Id"
+                            Binding="{Binding Id}"
+                            Width="Auto" />
+                        <tabular:TableViewTextColumn
+                            x:Uid="/TableResources/Name"
+                            Binding="{Binding Name}"
+                            Width="*" />
+                        <tabular:TableViewTextColumn
+                            x:Uid="/TableResources/Remainder"
+                            Binding="{Binding Remainder}"
+                            Width="Auto" />
+                    </tabular:TableView.Columns>
+                </tabular:TableView>
+
+                <Border Grid.Row="1">
+                    <Grid>
+                        <controls:ValidationControl
+                            PropertyName="Name"
+                            NotifyDataErrorInfo="{x:Bind financialStatusViewModel}">
+                            <TextBox
+                                Text="{x:Bind financialStatusViewModel.Name, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                x:Uid="/InputResources/Name" />
+                        </controls:ValidationControl>
+                    </Grid>
+                </Border>
+
+                <CommandBar
+                    Grid.Row="2"
+                    DefaultLabelPosition="Bottom">
+                    <AppBarButton
+                        Icon="Sync"
+                        x:Uid="/ButtonResources/Load"
+                        Command="{x:Bind financialStatusesViewModel.LoadCommand}" />
+                    <AppBarButton
+                        Icon="More"
+                        x:Uid="/ButtonResources/Invoke"
+                        Command="{x:Bind financialStatusesViewModel.InvokeCommand}" />
+                    <AppBarButton
+                        Icon="Add"
+                        x:Uid="/ButtonResources/Add"
+                        Command="{x:Bind financialStatusesViewModel.AddCommand}" />
+                    <AppBarSeparator />
+                    <AppBarButton
+                        Icon="Delete"
+                        x:Uid="/ButtonResources/Remove">
+                        <AppBarButton.Flyout>
+                            <Flyout>
+                                <StackPanel>
+                                    <TextBlock x:Uid="/ButtonResources/DeleteMsg" />
+                                    <Button
+                                        Style="{StaticResource AccentButtonStyle}"
+                                        x:Uid="/ButtonResources/DeleteCfm"
+                                        Command="{x:Bind financialStatusViewModel.RemoveCommand}" />
+                                </StackPanel>
+                            </Flyout>
+                        </AppBarButton.Flyout>
+                    </AppBarButton>
+                    <AppBarButton
+                        Icon="Save"
+                        x:Uid="/ButtonResources/Save"
+                        Command="{x:Bind financialStatusViewModel.SaveCommand}" />
+                </CommandBar>
+            </Grid>
+        </Border>
+    </Grid>
+</Page>

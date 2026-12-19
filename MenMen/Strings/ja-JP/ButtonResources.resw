@@ -120,6 +120,18 @@
   <data name="Add.Label" xml:space="preserve">
     <value>追加</value>
   </data>
+  <data name="Delete.Label" xml:space="preserve">
+    <value>削除</value>
+  </data>
+  <data name="DeleteCfm.Content" xml:space="preserve">
+    <value>確認して削除</value>
+  </data>
+  <data name="DeleteMsg.Text" xml:space="preserve">
+    <value>この操作によってこの項目およびこれに関連付けられたすべての項目が削除されます。この操作は取り消せません。本当に削除しますか？</value>
+  </data>
+  <data name="Filter.Label" xml:space="preserve">
+    <value>絞り込み</value>
+  </data>
   <data name="Invoke.Label" xml:space="preserve">
     <value>選択</value>
   </data>

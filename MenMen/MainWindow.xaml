@@ -52,6 +52,17 @@
                         <FontIcon Glyph="&#xE838;" />
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
+                <NavigationViewItem
+                    x:Uid="/NavigationResources/FinancialStatuses"
+                    Tag="status">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE8C7;" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+                <NavigationViewItem
+                    x:Uid="/NavigationResources/Items"
+                    Tag="items"
+                    Icon="AllApps" />
                 <NavigationViewItem Content="About" Tag="about">
                     <NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xEA3A;" />
