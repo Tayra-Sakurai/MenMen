@@ -19,7 +19,7 @@
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <TextBlock Style="{StaticResource TitleTextBlockStyle}" x:Uid="CategoriesTitle" />
+        <TextBlock Style="{ThemeResource TitleTextBlockStyle}" x:Uid="CategoriesTitle" />
 
         <Grid RowSpacing="20" Grid.Row="1">
             <Grid.RowDefinitions>

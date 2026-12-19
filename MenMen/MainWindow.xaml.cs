@@ -29,7 +29,7 @@ namespace MenMen
 
         private async void MainWindow_Closed(object sender, WindowEventArgs args)
         {
-            StorageFile exeFile = await StorageFile.GetFileFromApplicationUriAsync(new("ms-appx:///Assets/Engine/cli.exe"));
+            StorageFile exeFile = await StorageFile.GetFileFromApplicationUriAsync(new("ms-appx:///Assets/Engine/cliscript.exe"));
 
             ProcessStartInfo startInfo = new()
             {

@@ -16,7 +16,7 @@
         </Grid.RowDefinitions>
 
         <TextBlock
-            Style="{StaticResource TitleTextBlockStyle}"
+            Style="{ThemeResource TitleTextBlockStyle}"
             x:Uid="ItemEditTitle" />
 
         <Border Grid.Row="1">
@@ -101,10 +101,10 @@
                             <Flyout>
                                 <StackPanel>
                                     <TextBlock
-                                        Style="{StaticResource BaseTextBlockStyle}"
+                                        Style="{ThemeResource BaseTextBlockStyle}"
                                         x:Uid="/ButtonResources/DeleteMsg" />
                                     <Button
-                                        Style="{StaticResource AccentButtonStyle}"
+                                        Style="{ThemeResource AccentButtonStyle}"
                                         x:Uid="/ButtonResources/DeleteCfm"
                                         Command="{x:Bind viewModel.RemoveCommand}" />
                                 </StackPanel>

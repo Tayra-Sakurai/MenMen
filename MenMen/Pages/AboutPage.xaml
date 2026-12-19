@@ -13,7 +13,7 @@
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
-        <TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="About" />
+        <TextBlock Style="{ThemeResource TitleTextBlockStyle}" Text="About" />
         <TextBlock Grid.Row="1" Text="This is the About page" />
     </Grid>
 </Page>

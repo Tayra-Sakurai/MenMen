@@ -17,7 +17,7 @@
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <TextBlock Style="{StaticResource TitleTextBlockStyle}" x:Uid="FinancialStatusTitle" />
+        <TextBlock Style="{ThemeResource TitleTextBlockStyle}" x:Uid="FinancialStatusTitle" />
 
         <Border Grid.Row="1">
             <Grid RowSpacing="20">
@@ -85,7 +85,7 @@
                                 <StackPanel>
                                     <TextBlock x:Uid="/ButtonResources/DeleteMsg" />
                                     <Button
-                                        Style="{StaticResource AccentButtonStyle}"
+                                        Style="{ThemeResource AccentButtonStyle}"
                                         x:Uid="/ButtonResources/DeleteCfm"
                                         Command="{x:Bind financialStatusViewModel.RemoveCommand}" />
                                 </StackPanel>

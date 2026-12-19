@@ -17,7 +17,7 @@
     <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
   </PropertyGroup>
   <ItemGroup>
-    <None Remove="Assets\Engine\cli.exe" />
+    <None Remove="Assets\Engine\cliscript.exe" />
     <None Remove="Converters\GlobalConverters.xaml" />
     <None Remove="DataTemplates\DataTemplateDictionary.xaml" />
     <None Remove="Pages\CategoriesPage.xaml" />
@@ -67,6 +67,7 @@
   -->
   <ItemGroup>
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageReference Include="CommunityToolkit.WinUI.Controls.SettingsControls" Version="8.3.261208" />
     <PackageReference Include="Microsoft.EntityFrameworkCore" Version="11.0.1" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="11.0.1">
       <PrivateAssets>all</PrivateAssets>
@@ -93,7 +94,7 @@
     <ProjectReference Include="..\Purirun\Purirun.csproj" />
   </ItemGroup>
   <ItemGroup>
-    <Content Update="Assets\Engine\cli.exe">
+    <Content Update="Assets\Engine\cliscript.exe">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
   </ItemGroup>
