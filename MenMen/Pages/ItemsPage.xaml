@@ -111,10 +111,12 @@
                         </Grid.ColumnDefinitions>
 
                         <ComboBox
+                            DisplayMemberPath="Name"
                             ItemsSource="{x:Bind viewModel.Categories}"
                             SelectedItem="{x:Bind viewModel.Category, Mode=TwoWay}"
                             x:Uid="/InputResources/Category" />
                         <ComboBox
+                            DisplayMemberPath="Name"
                             Grid.Column="1"
                             x:Uid="/InputResources/PaymentMethod"
                             ItemsSource="{x:Bind viewModel.FinancialStatuses}"

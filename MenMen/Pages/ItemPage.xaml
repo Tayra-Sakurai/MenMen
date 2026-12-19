@@ -54,6 +54,7 @@
                                     PropertyName="Category"
                                     NotifyDataErrorInfo="{x:Bind viewModel}">
                                     <ComboBox
+                                        DisplayMemberPath="Name"
                                         ItemsSource="{x:Bind viewModel.Categories}"
                                         x:Uid="/InputResources/Category"
                                         SelectedItem="{x:Bind viewModel.Category, Mode=TwoWay}" />
@@ -62,6 +63,7 @@
                                     PropertyName="PaymentMethod"
                                     NotifyDataErrorInfo="{x:Bind viewModel}">
                                     <ComboBox
+                                        DisplayMemberPath="Name"
                                         ItemsSource="{x:Bind viewModel.PaymentMethods}"
                                         x:Uid="/InputResources/PaymentMethod"
                                         SelectedItem="{x:Bind viewModel.PaymentMethod, Mode=TwoWay}" />
