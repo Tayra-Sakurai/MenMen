@@ -44,6 +44,8 @@ namespace Purirun.ML
                     .Where(ctg => !config.Categories.Contains(ctg.Id))
                     .Select(ctg => ctg.Id);
             config.Categories = [.. config.Categories.Concat(newIds)];
+            await using FileStream fileStream = File.Open(PathsConfig.ConfigFilePath, FileMode.OpenOrCreate);
+            await JsonSerializer.SerializeAsync(fileStream, config);
         }
 
         public async Task UpdateConfigAsync(CancellationToken cancellationToken = default)
