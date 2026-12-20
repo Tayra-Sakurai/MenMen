@@ -11,6 +11,7 @@ using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Navigation;
 using Purirun.Messages;
+using Purirun.Models;
 using Purirun.ViewModels;
 using System;
 using System.Collections.Generic;
@@ -37,6 +38,12 @@ namespace MenMen.Pages
             InitializeComponent();
 
             SuperSelectorBar.SelectionChanged += SuperSelectorBar_SelectionChanged;
+            SuperTable.SelectionChanged += SuperTable_SelectionChanged;
+        }
+
+        private void SuperTable_SelectionChanged(Microsoft.UI.Xaml.Controls.Tabular.TableView sender, SelectionChangedEventArgs args)
+        {
+            viewModel?.Item = sender.SelectedItem as Item;
         }
 
         private void SuperSelectorBar_SelectionChanged(SelectorBar sender, SelectorBarSelectionChangedEventArgs args)
