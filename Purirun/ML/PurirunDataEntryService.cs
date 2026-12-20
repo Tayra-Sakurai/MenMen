@@ -41,10 +41,10 @@ namespace Purirun.ML
             using PurirunContext purirunContext = await dbContextFactory.CreateDbContextAsync();
             IEnumerable<int> newIds =
                 purirunContext.Categories
-                    .Where(ctg => !config.Categories.Contains(ctg.Id))
+                    .Where(ctg => !config.Classes.Contains(ctg.Id))
                     .Select(ctg => ctg.Id);
-            config.Categories = [.. config.Categories.Concat(newIds)];
-            config.NumCategories = config.Categories.Count();
+            config.Classes = [.. config.Classes.Concat(newIds)];
+            config.NumCategories = config.Classes.Count();
             await using FileStream fileStream = File.Open(PathsConfig.ConfigFilePath, FileMode.OpenOrCreate);
             await JsonSerializer.SerializeAsync(fileStream, config);
         }

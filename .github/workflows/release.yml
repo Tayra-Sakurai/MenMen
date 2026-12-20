@@ -52,34 +52,34 @@ jobs:
           path: MenMen/Packages/**
           name: Packages
 
-  release:
-    name: Make a release
-    needs: build
-    runs-on: ubuntu-latest
-    permissions:
-      discussions: write
-      contents: write
-    steps:
-      - name: Download artifact
-        uses: actions/download-artifact@v8
-        with:
-          path: AppPackages/
+  # release:
+  #   name: Make a release
+  #   needs: build
+  #   runs-on: ubuntu-latest
+  #   permissions:
+  #     discussions: write
+  #     contents: write
+  #   steps:
+  #     - name: Download artifact
+  #       uses: actions/download-artifact@v8
+  #       with:
+  #         path: AppPackages/
 
-      - name: Make a release
-        uses: softprops/action-gh-release@v3
-        if: ${{ github.ref_name == 'tag' }}
-        with:
-          generate_release_notes: true
-          draft: true
-          files: |
-            AppPackages/**
+  #     - name: Make a release
+  #       uses: softprops/action-gh-release@v3
+  #       if: ${{ github.ref_name == 'tag' }}
+  #       with:
+  #         generate_release_notes: true
+  #         draft: true
+  #         files: |
+  #           AppPackages/**
 
-      - name: Make a Release
-        uses: softprops/action-gh-release@v3
-        if: ${{ github.ref_name != 'tag' }}
-        with:
-          generate_release_notes: true
-          draft: true
-          files: |
-            AppPackages/**
-          tag_name: ${{ inputs.tag }}
+  #     - name: Make a Release
+  #       uses: softprops/action-gh-release@v3
+  #       if: ${{ github.ref_name != 'tag' }}
+  #       with:
+  #         generate_release_notes: true
+  #         draft: true
+  #         files: |
+  #           AppPackages/**
+  #         tag_name: ${{ inputs.tag }}

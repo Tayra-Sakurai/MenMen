@@ -54,7 +54,7 @@ namespace Purirun.ML
             });
             float[] softmax = Softmax(prediction.Logit);
 
-            return config!.Categories
+            return config!.Classes
                 .Zip(softmax)
                 .OrderBy(((int Category, float Probability) pair) => pair.Probability)
                 .Select(((int ctg, float prob) pair) => pair.ctg)

@@ -9,7 +9,7 @@ namespace Purirun.Configs
 {
     public class PurirunConfig
     {
-        public List<int> Categories { get; set; } = [];
+        public List<int> Classes { get; set; } = [];
         public int NumCategories { get; set; } = 0;
     }
 }
