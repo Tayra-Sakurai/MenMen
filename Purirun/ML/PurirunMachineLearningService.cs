@@ -25,22 +25,17 @@ namespace Purirun.ML
             this.predictionEnginePool = predictionEnginePool;
         }
 
-        private async Task LoadConfigAsync()
-        {
-            if (!File.Exists(PathsConfig.ConfigFilePath))
-            {
-                await using FileStream fStream = File.Create(PathsConfig.ConfigFilePath);
-                config = new();
-                await JsonSerializer.SerializeAsync(fStream, config);
-                return;
-            }
-            await using Stream stream = File.Open(PathsConfig.ConfigFilePath, FileMode.Open);
-            config = await JsonSerializer.DeserializeAsync<PurirunConfig>(stream);
-        }
-
         private void LoadConfig()
         {
-            LoadConfigAsync().Wait();
+            if (File.Exists(PathsConfig.ConfigFilePath))
+            {
+                using FileStream fileStream = File.OpenRead(PathsConfig.ConfigFilePath);
+                config = JsonSerializer.Deserialize<PurirunConfig>(fileStream);
+                return;
+            }
+            using FileStream fileStream1 = File.Create(PathsConfig.ConfigFilePath);
+            config = new();
+            JsonSerializer.Serialize(fileStream1, config);
         }
 
         public IList<int> Predict(Item data)

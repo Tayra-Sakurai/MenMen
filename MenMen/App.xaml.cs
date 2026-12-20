@@ -84,8 +84,8 @@ namespace MenMen
                 services.AddPredictionEnginePool<OnnxInput, OnnxOutput>()
                     .FromOnnxFile(
                         PathsConfig.OnnxFilePath,
-                        new string[] { "input" },
-                        new string[] { "output" });
+                        new string[] { "output" },
+                        new string[] { "input" });
                 services.AddSingleton<IMachineLearningService<int, Item>, PurirunMachineLearningService>();
             }
 
