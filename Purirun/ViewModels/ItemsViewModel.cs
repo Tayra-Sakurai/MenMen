@@ -34,9 +34,11 @@ namespace Purirun.ViewModels
         }
 
         [ObservableProperty]
+        [NotifyCanExecuteChangedFor(nameof(FilterCommand))]
         public partial FinancialStatus? FinancialStatus { get; set; }
 
         [ObservableProperty]
+        [NotifyCanExecuteChangedFor(nameof(FilterCommand))]
         public partial Category? Category { get; set; }
 
         public ObservableCollection<Item> Items { get; } = [];
