@@ -60,9 +60,9 @@ namespace Purirun.ViewModels
             await foreach (
                 Item item in
                 purirunContext.Items
-                .Where(i => IsExpense ? i.Amount <= 0d : i.Amount >= 0d)
                 .Include(i => i.PaymentMethod)
                 .Include(i => i.Category)
+                .Where(i => i.Category!.IsExpense == IsExpense)
                 .OrderByDescending(i => i.DateTime)
                 .AsNoTracking()
                 .AsAsyncEnumerable())
