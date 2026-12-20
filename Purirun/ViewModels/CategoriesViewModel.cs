@@ -77,6 +77,7 @@ namespace Purirun.ViewModels
             Category category = new()
             {
                 IsExpense = IsExpense,
+                ParentId = Category?.Id,
             };
 
             WeakReferenceMessenger.Default.Send(new CategoryInvokedMessage(category));
