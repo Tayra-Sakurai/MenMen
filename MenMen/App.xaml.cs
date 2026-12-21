@@ -46,27 +46,17 @@ namespace MenMen
         {
             InitializeComponent();
 
-            Guid taskGuid = typeof(ProcessingTask).GUID;
-            ComServer.CoRegisterClassObject(ref taskGuid,
-                                            new ComServer.ProcessingTaskFactory(),
-                                            ComServer.CLSCTX_LOCAL_SERVER,
-                                            ComServer.REGCLS_MULTIPLEUSE,
-                                            out _RegistrationToken);
-
             Ioc.Default.ConfigureServices(GetService());
-        }
-
-        ~App()
-        {
-            ComServer.CoRevokeClassObject(_RegistrationToken);
         }
 
         /// <summary>
         /// Invoked when the application is launched.
         /// </summary>
         /// <param name="args">Details about the launch request and process.</param>
-        protected override void OnLaunched(Microsoft.UI.Xaml.LaunchActivatedEventArgs args)
+        protected async override void OnLaunched(Microsoft.UI.Xaml.LaunchActivatedEventArgs args)
         {
+            await MenMenEngineManager.StopIfRunningAsync();
+
             EnsureSharedDirectoryCreated();
 
             using (PurirunContext context = Ioc.Default.GetRequiredService<IDbContextFactory<PurirunContext>>().CreateDbContext())
