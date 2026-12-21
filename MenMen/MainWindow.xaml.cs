@@ -15,6 +15,7 @@ namespace MenMen
     public sealed partial class MainWindow : Window
     {
         private ApplicationTrigger? trigger;
+        private BackgroundTaskRegistration? taskRegistration;
 
         public MainWindow()
         {
@@ -25,16 +26,29 @@ namespace MenMen
             AppWindow.TitleBar.PreferredHeightOption = TitleBarHeightOption.Tall;
             AppWindow.SetIcon("Assets/AppIcon.ico");
 
-            Activated += MainWindow_Activated;
+            RegisterBackgroundTask();
             Closed += MainWindow_Closed;
         }
 
         private async void MainWindow_Closed(object sender, WindowEventArgs args)
         {
+            args.Handled = true;
+            AppWindow.Hide();
+
+            taskRegistration?.Completed += MainWindow_Completed;
+
             await trigger?.RequestAsync();
+
+            if (taskRegistration is null)
+                App.Current.Exit();
         }
 
-        private async void MainWindow_Activated(object sender, WindowActivatedEventArgs args)
+        private void MainWindow_Completed(BackgroundTaskRegistration sender, BackgroundTaskCompletedEventArgs args)
+        {
+            DispatcherQueue.TryEnqueue(() => App.Current.Exit());
+        }
+
+        private async void RegisterBackgroundTask()
         {
             await BackgroundExecutionManager.RequestAccessAsync();
 
@@ -51,10 +65,12 @@ namespace MenMen
             };
             trigger = new();
             builder.SetTrigger(trigger);
-            SystemCondition systemCondition = new(SystemConditionType.UserPresent | SystemConditionType.InternetAvailable);
+            SystemCondition systemCondition = new(SystemConditionType.InternetAvailable);
+            SystemCondition userCondition = new(SystemConditionType.UserPresent);
             builder.AddCondition(systemCondition);
+            builder.AddCondition(userCondition);
             builder.SetTaskEntryPointClsid(typeof(Background.ProcessingTask).GUID);
-            builder.Register();
+            taskRegistration = builder.Register();
         }
 
         private void TitleBar_PaneToggleRequested(TitleBar sender, object args)

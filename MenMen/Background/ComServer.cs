@@ -51,13 +51,13 @@ namespace MenMen.Background
         {
             public uint CreateInstance(nint objectAsUnknown, in Guid interfaceId, out nint objectPointer)
             {
-                if (objectAsUnknown == nint.Zero)
+                if (objectAsUnknown != nint.Zero)
                 {
                     objectPointer = nint.Zero;
                     return CLASS_E_NOAGGREGATION;
                 }
 
-                if ((interfaceId != typeof(ProcessingTask).GUID) && (interfaceId != new Guid(IID_IUnknown)))
+                if ((interfaceId != typeof(IBackgroundTask).GUID) && (interfaceId != typeof(ProcessingTask).GUID) && (interfaceId != new Guid(IID_IUnknown)))
                 {
                     objectPointer = nint.Zero;
                     return E_NOINTERFACE;

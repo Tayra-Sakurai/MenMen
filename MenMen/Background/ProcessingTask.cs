@@ -51,7 +51,8 @@ namespace MenMen.Background
             {
                 WorkingDirectory = pythonProjFolder.Path,
                 Arguments = "-m ensurepip",
-                UseShellExecute = true,
+                UseShellExecute = false,
+                CreateNoWindow = true,
             };
 
             Process? ensurePip = Process.Start(processStartInfo);
@@ -61,7 +62,8 @@ namespace MenMen.Background
             {
                 WorkingDirectory = pythonProjFolder.Path,
                 Arguments = "-m pip install -r requirements.txt",
-                UseShellExecute = true,
+                UseShellExecute = false,
+                CreateNoWindow = true,
             };
             Process? installation = Process.Start(installModule);
             installation?.WaitForExit(600000);
@@ -70,10 +72,10 @@ namespace MenMen.Background
             {
                 WorkingDirectory = pythonProjFolder.Path,
                 Arguments = "-m men_men_engine_tayra",
-                UseShellExecute = true,
+                UseShellExecute = false,
+                CreateNoWindow = true,
             };
             Process.Start(runScript);
-            App.Current.Exit();
         }
     }
 }
