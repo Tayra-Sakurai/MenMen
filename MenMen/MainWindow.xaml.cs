@@ -105,23 +105,106 @@ namespace MenMen
 
             StorageFile copiedRequirements = await pyModuleTxt.CopyAsync(pythonProjFolder, "requirements.txt", NameCollisionOption.ReplaceExisting);
 
+            StorageFile logFile = await pythonProjFolder.CreateFileAsync("men_men_engine.log", CreationCollisionOption.GenerateUniqueName);
+
             ProcessStartInfo installModule = new(pythonExe)
             {
                 WorkingDirectory = pythonProjFolder.Path,
                 Arguments = $"-m pip install -r \"{copiedRequirements.Path}\"",
-                UseShellExecute = true,
+                UseShellExecute = false,
+                CreateNoWindow = true,
+                RedirectStandardError = true,
+                RedirectStandardOutput = true,
+                StandardErrorEncoding = System.Text.Encoding.UTF8,
+                StandardOutputEncoding = System.Text.Encoding.UTF8,
             };
-            Process? installation = Process.Start(installModule);
-            installation?.WaitForExitStatus();
+
+            object writeLock = new();
+
+            using (Process install = new() { StartInfo = installModule, EnableRaisingEvents = true })
+            {
+                install.ErrorDataReceived += (s, e) =>
+                {
+                    if (e.Data is not null)
+                    {
+                        lock (writeLock)
+                        {
+                            string lines = e.Data.ReplaceLineEndings();
+                            File.AppendAllText(logFile.Path, $"[ERR]: {lines}");
+                            File.AppendAllText(logFile.Path, Environment.NewLine);
+                        }
+                    }
+                };
+
+                install.OutputDataReceived += (s, e) =>
+                {
+                    if (e.Data is not null)
+                    {
+                        lock (writeLock)
+                        {
+                            string lines = e.Data.ReplaceLineEndings();
+                            File.AppendAllText(logFile.Path, $"[LOG]: {lines}");
+                            File.AppendAllText(logFile.Path, Environment.NewLine);
+                        }
+                    }
+                };
+
+                install.Start();
+                install.BeginErrorReadLine();
+                install.BeginOutputReadLine();
+
+                install.WaitForExitStatus();
+            }
 
             ProcessStartInfo runScript = new(pythonExe)
             {
                 WorkingDirectory = pythonProjFolder.Path,
                 Arguments = "-m men_men_engine_tayra",
-                UseShellExecute = true,
+                UseShellExecute = false,
+                CreateNoWindow = true,
+                RedirectStandardError = true,
+                RedirectStandardOutput = true,
+                StandardErrorEncoding = System.Text.Encoding.UTF8,
+                StandardOutputEncoding = System.Text.Encoding.UTF8,
             };
-            Process? scriptRun = Process.Start(runScript);
-            scriptRun?.WaitForExitStatus();
+
+            await File.AppendAllTextAsync(logFile.Path, Environment.NewLine);
+
+            using Process scriptRun = new()
+            {
+                StartInfo = runScript,
+                EnableRaisingEvents = true,
+            };
+
+            scriptRun.ErrorDataReceived += (s, e) =>
+            {
+                if (!string.IsNullOrEmpty(e.Data))
+                {
+                    lock (writeLock)
+                    {
+                        string lines = e.Data.ReplaceLineEndings() + Environment.NewLine;
+                        File.AppendAllText(logFile.Path, $"[ERR]: {lines}");
+                    }
+                }
+            };
+
+            scriptRun.OutputDataReceived += (s, e) =>
+            {
+                if (!string.IsNullOrEmpty(e.Data))
+                {
+                    lock (writeLock)
+                    {
+                        string lines = e.Data.ReplaceLineEndings() + Environment.NewLine;
+                        File.AppendAllText(logFile.Path, $"[LOG]: {lines}");
+                    }
+                }
+            };
+
+            scriptRun.Start();
+            scriptRun.BeginErrorReadLine();
+            scriptRun.BeginOutputReadLine();
+
+            scriptRun.WaitForExit();
         }
     }
 }
