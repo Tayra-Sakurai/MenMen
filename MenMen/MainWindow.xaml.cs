@@ -18,6 +18,8 @@ namespace MenMen
 {
     public sealed partial class MainWindow : Window
     {
+        private bool processLaunched = false;
+
         public MainWindow()
         {
             InitializeComponent();
@@ -31,7 +33,11 @@ namespace MenMen
 
         private async void MainWindow_Closed(object sender, WindowEventArgs args)
         {
+            if (processLaunched)
+                return;
+
             args.Handled = true;
+            processLaunched = true;
             AppWindow.Hide();
 
             if (!await MenMenEngineManager.MutexExists())
@@ -99,24 +105,14 @@ namespace MenMen
 
             StorageFile copiedRequirements = await pyModuleTxt.CopyAsync(pythonProjFolder, "requirements.txt", NameCollisionOption.ReplaceExisting);
 
-            ProcessStartInfo processStartInfo = new(pythonExe)
-            {
-                WorkingDirectory = pythonProjFolder.Path,
-                Arguments = "-m ensurepip",
-                UseShellExecute = true,
-            };
-
-            Process? ensurePip = Process.Start(processStartInfo);
-            ensurePip?.WaitForExit(300000);
-
             ProcessStartInfo installModule = new(pythonExe)
             {
                 WorkingDirectory = pythonProjFolder.Path,
-                Arguments = "-m pip install -r requirements.txt",
+                Arguments = $"-m pip install -r \"{copiedRequirements.Path}\"",
                 UseShellExecute = true,
             };
             Process? installation = Process.Start(installModule);
-            installation?.WaitForExit(600000);
+            installation?.WaitForExitStatus();
 
             ProcessStartInfo runScript = new(pythonExe)
             {
@@ -124,7 +120,8 @@ namespace MenMen
                 Arguments = "-m men_men_engine_tayra",
                 UseShellExecute = true,
             };
-            Process.Start(runScript);
+            Process? scriptRun = Process.Start(runScript);
+            scriptRun?.WaitForExitStatus();
         }
     }
 }
