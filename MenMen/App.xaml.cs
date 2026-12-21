@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 using CommunityToolkit.Mvvm.DependencyInjection;
+using MenMen.Background;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.AI;
 using Microsoft.Extensions.DependencyInjection;
@@ -20,6 +21,7 @@ using Purirun.Extensions;
 using Purirun.ML;
 using Purirun.Models;
 using Purirun.ViewModels;
+using Windows.ApplicationModel.Background;
 using Windows.Foundation.Collections;
 
 // To learn more about WinUI, the WinUI project structure,
@@ -34,6 +36,8 @@ namespace MenMen
     {
         private Window? _window;
 
+        private uint _RegistrationToken;
+
         /// <summary>
         /// Initializes the singleton application object.  This is the first line of authored code
         /// executed, and as such is the logical equivalent of main() or WinMain().
@@ -42,7 +46,19 @@ namespace MenMen
         {
             InitializeComponent();
 
+            Guid taskGuid = typeof(ProcessingTask).GUID;
+            ComServer.CoRegisterClassObject(ref taskGuid,
+                                            new ComServer.ProcessingTaskFactory(),
+                                            ComServer.CLSCTX_LOCAL_SERVER,
+                                            ComServer.REGCLS_MULTIPLEUSE,
+                                            out _RegistrationToken);
+
             Ioc.Default.ConfigureServices(GetService());
+        }
+
+        ~App()
+        {
+            ComServer.CoRevokeClassObject(_RegistrationToken);
         }
 
         /// <summary>

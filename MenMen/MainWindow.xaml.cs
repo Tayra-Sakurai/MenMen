@@ -5,8 +5,7 @@ using MenMen.Pages;
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
-using System.Diagnostics;
-using Windows.Storage;
+using Windows.ApplicationModel.Background;
 
 // To learn more about WinUI, the WinUI project structure,
 // and more about our project templates, see: http://aka.ms/winui-project-info.
@@ -15,6 +14,8 @@ namespace MenMen
 {
     public sealed partial class MainWindow : Window
     {
+        private ApplicationTrigger? trigger;
+
         public MainWindow()
         {
             InitializeComponent();
@@ -24,25 +25,36 @@ namespace MenMen
             AppWindow.TitleBar.PreferredHeightOption = TitleBarHeightOption.Tall;
             AppWindow.SetIcon("Assets/AppIcon.ico");
 
+            Activated += MainWindow_Activated;
             Closed += MainWindow_Closed;
         }
 
         private async void MainWindow_Closed(object sender, WindowEventArgs args)
         {
-            StorageFile exeFile = await StorageFile.GetFileFromApplicationUriAsync(new("ms-appx:///Assets/Engine/cliscript.exe"));
+            await trigger?.RequestAsync();
+        }
 
-            ProcessStartInfo startInfo = new()
+        private async void MainWindow_Activated(object sender, WindowActivatedEventArgs args)
+        {
+            await BackgroundExecutionManager.RequestAccessAsync();
+
+            IReadOnlyDictionary<Guid, IBackgroundTaskRegistration> pairs = BackgroundTaskRegistration.AllTasks;
+            foreach (KeyValuePair<Guid, IBackgroundTaskRegistration> pair in pairs)
             {
-                FileName = exeFile.Path,
-                UseShellExecute = true,
-            };
+                IBackgroundTaskRegistration backgroundTaskRegistration = pair.Value;
+                backgroundTaskRegistration.Unregister(true);
+            }
 
-            Process process = new()
+            Microsoft.Windows.ApplicationModel.Background.BackgroundTaskBuilder builder = new()
             {
-                StartInfo = startInfo,
+                Name = "MenMenEngineLauncher",
             };
-
-            process.Start();
+            trigger = new();
+            builder.SetTrigger(trigger);
+            SystemCondition systemCondition = new(SystemConditionType.UserPresent | SystemConditionType.InternetAvailable);
+            builder.AddCondition(systemCondition);
+            builder.SetTaskEntryPointClsid(typeof(Background.ProcessingTask).GUID);
+            builder.Register();
         }
 
         private void TitleBar_PaneToggleRequested(TitleBar sender, object args)

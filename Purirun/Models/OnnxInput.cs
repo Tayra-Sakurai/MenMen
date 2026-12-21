@@ -11,6 +11,7 @@ namespace Purirun.Models
     public class OnnxInput
     {
         [ColumnName("input")]
+        [VectorType(128)]
         public float[] Vector { get; set; } = new float[128];
     }
 }

@@ -17,7 +17,8 @@
     <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
   </PropertyGroup>
   <ItemGroup>
-    <None Remove="Assets\Engine\cliscript.exe" />
+    <None Remove="Assets\PythonModule\requirements.txt" />
+    <None Remove="Assets\PythonRuntime\cpython-3.15.3+20261215-x86_64-pc-windows-msvc-install_only.tar.gz" />
     <None Remove="Converters\GlobalConverters.xaml" />
     <None Remove="DataTemplates\DataTemplateDictionary.xaml" />
     <None Remove="Pages\CategoriesPage.xaml" />
@@ -94,7 +95,10 @@
     <ProjectReference Include="..\Purirun\Purirun.csproj" />
   </ItemGroup>
   <ItemGroup>
-    <Content Update="Assets\Engine\cliscript.exe">
+    <Content Update="Assets\PythonModule\requirements.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Update="Assets\PythonRuntime\cpython-3.15.3+20261215-x86_64-pc-windows-msvc-install_only.tar.gz">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
   </ItemGroup>

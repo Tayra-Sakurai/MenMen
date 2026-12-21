@@ -32,7 +32,7 @@ jobs:
       - name: Download the gitignored assets from source
         run: |
           mkdir MenMen/Assets/Engine
-          gh release download --repo Tayra-Sakurai/men-men-engine-tayra --dir MenMen/Assets/Engine --pattern "*.exe"
+          gh release download --repo astral-sh/python-build-standalone --dir MenMen/Assets/PythonRuntime --pattern "cpython-3.15.3+20261215-x86_64-pc-windows-msvc-install_only.tar.gz"
 
       - name: Check the directory tree
         run: tree /f
