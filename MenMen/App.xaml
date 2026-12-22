@@ -9,6 +9,7 @@
             <ResourceDictionary.MergedDictionaries>
                 <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
                 <TabularControlsResources xmlns="using:Microsoft.UI.Xaml.Controls.Tabular" />
+                <XamlChartsResources xmlns="using:Microsoft.UI.Xaml.Controls.Charts" />
                 <!-- Other merged dictionaries here -->
                 <ResourceDictionary Source="/DataTemplates/DataTemplateDictionary.xaml" />
                 <ResourceDictionary Source="/Converters/GlobalConverters.xaml" />

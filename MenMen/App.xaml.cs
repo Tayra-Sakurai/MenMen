@@ -35,9 +35,7 @@ namespace MenMen
     /// </summary>
     public partial class App : Application
     {
-        private Window? _window;
-
-        private uint _RegistrationToken;
+        public Window? Window { get; set; }
 
         /// <summary>
         /// Initializes the singleton application object.  This is the first line of authored code
@@ -65,13 +63,15 @@ namespace MenMen
                 context.Database.Migrate();
             }
 
-            _window = new MainWindow();
-            _window.Activate();
+            Window = new MainWindow();
+            Window.Activate();
         }
 
         private static IServiceProvider GetService()
         {
             ServiceCollection services = new();
+
+            IPropertySet settings = Microsoft.Windows.Storage.ApplicationData.GetDefault().LocalSettings.Values;
 
             services.AddEmbeddingGenerator(
                 new OllamaApiClient(
@@ -82,9 +82,11 @@ namespace MenMen
                     options.Dimensions = 128;
                 });
 
+            string dbPath = (settings["DbPath"] as string) ?? Path.Combine(Microsoft.Windows.Storage.ApplicationData.GetDefault().LocalFolder.Path, "Purirun.sqlite3");
+
             services.AddDbContextFactory<PurirunContext>(
                 optionsBuilder => optionsBuilder.UseSqlite(
-                    $"Data Source={Path.Combine(Microsoft.Windows.Storage.ApplicationData.GetDefault().LocalFolder.Path, "Purirun.sqlite3")}"));
+                    $"Data Source={dbPath}"));
 
             if (File.Exists(PathsConfig.OnnxFilePath))
             {
@@ -104,8 +106,10 @@ namespace MenMen
             services.AddTransient<FinancialStatusViewModel>();
             services.AddTransient<ItemsViewModel>();
             services.AddTransient<ItemViewModel>();
+            services.AddTransient<HomeViewModel>();
 
             services.AddTransient<DependenciesViewModel>();
+            services.AddTransient<SettingsViewModel>();
 
             return services.BuildServiceProvider();
         }
@@ -124,5 +128,7 @@ namespace MenMen
                 }
             }
         }
+
+        public static new App Current => (App)Application.Current;
     }
 }

@@ -28,6 +28,7 @@ namespace Purirun.ViewModels
         public ObservableCollection<FinancialStatus> FinancialStatuses { get; } = [];
 
         [ObservableProperty]
+        [NotifyCanExecuteChangedFor(nameof(InvokeCommand))]
         public partial FinancialStatus? FinancialStatus { get; set; }
 
         [RelayCommand(AllowConcurrentExecutions = false)]

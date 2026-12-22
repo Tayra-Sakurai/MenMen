@@ -138,6 +138,9 @@
   <data name="Load.Label" xml:space="preserve">
     <value>同期</value>
   </data>
+  <data name="PickAFile.Content" xml:space="preserve">
+    <value>ファイルを選択する</value>
+  </data>
   <data name="Save.Label" xml:space="preserve">
     <value>保存</value>
   </data>

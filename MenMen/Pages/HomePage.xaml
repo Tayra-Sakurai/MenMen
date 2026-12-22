@@ -6,6 +6,7 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:local="using:MenMen.Pages"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:charts="using:Microsoft.UI.Xaml.Controls.Charts"
     mc:Ignorable="d">
 
     <Grid Padding="24,16,24,16" RowSpacing="24">
@@ -13,7 +14,72 @@
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
-        <TextBlock Style="{ThemeResource TitleTextBlockStyle}" Text="Home" />
-        <TextBlock Grid.Row="1" Text="This is the Home page" />
+        <TextBlock Style="{ThemeResource TitleTextBlockStyle}" x:Uid="Home" />
+
+        <Border
+            Grid.Row="1"
+            BorderBrush="{ThemeResource ControlElevationBorderBrush}"
+            Padding="16">
+            <Grid RowSpacing="20">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <charts:Chart
+                    x:Uid="SuperChart"
+                    ShowLegend="True">
+                    <charts:Chart.Data>
+                        <charts:Samples
+                            x:Name="Expenses"
+                            ItemsSource="{x:Bind viewModel.ExpensesPerWeek, Mode=OneWay}" />
+                        <charts:Samples
+                            x:Name="Incomes"
+                            ItemsSource="{x:Bind viewModel.IncomesPerWeek, Mode=OneWay}" />
+                        <charts:Samples
+                            x:Name="Weeks"
+                            ItemsSource="{x:Bind viewModel.Weeks, Mode=OneWay}" />
+                    </charts:Chart.Data>
+
+                    <charts:Chart.Axes>
+                        <charts:LinearAxis
+                            x:Uid="AmountAxis"
+                            x:Name="AmountAxis"
+                            GridLines="Major"
+                            Minimum="0" />
+                        <charts:DateTimeAxis
+                            x:Uid="DateAxis"
+                            x:Name="DateAxis"
+                            LabelFormat="month day" />
+                    </charts:Chart.Axes>
+
+                    <charts:LineSeries
+                        x:Uid="ExpenseSeries"
+                        XAxis="{x:Bind DateAxis, Mode=OneWay}"
+                        YAxis="{x:Bind AmountAxis, Mode=OneWay}"
+                        XValues="{x:Bind Weeks, Mode=OneTime}"
+                        YValues="{x:Bind Expenses, Mode=OneTime}"
+                        ShowDataLabels="True"
+                        ShowDataMarkers="True" />
+
+                    <charts:LineSeries
+                        x:Uid="IncomeSeries"
+                        YAxis="{x:Bind AmountAxis, Mode=OneWay}"
+                        XAxis="{x:Bind DateAxis, Mode=OneTime}"
+                        XValues="{x:Bind Weeks}"
+                        YValues="{x:Bind Incomes}"
+                        ShowDataLabels="True"
+                        ShowDataMarkers="True" />
+                </charts:Chart>
+
+                <CommandBar
+                    Grid.Row="1">
+                    <AppBarButton
+                        x:Uid="/ButtonResources/Load"
+                        Icon="Sync"
+                        Command="{x:Bind viewModel.LoadCommand}" />
+                </CommandBar>
+            </Grid>
+        </Border>
     </Grid>
 </Page>

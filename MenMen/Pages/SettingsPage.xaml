@@ -6,6 +6,8 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:local="using:MenMen.Pages"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="using:CommunityToolkit.WinUI.Controls"
+    xmlns:ui="using:CommunityToolkit.WinUI"
     mc:Ignorable="d">
 
     <Grid Padding="24,16,24,16" RowSpacing="24">
@@ -13,7 +15,18 @@
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
-        <TextBlock Style="{ThemeResource TitleTextBlockStyle}" Text="Settings" />
-        <TextBlock Grid.Row="1" Text="This is the Settings page" />
+        <TextBlock Style="{ThemeResource TitleTextBlockStyle}" x:Uid="Settings" />
+        <Grid Grid.Row="1">
+            <StackPanel Spacing="4">
+                <controls:SettingsCard
+                    HeaderIcon="{ui:FontIcon Glyph=&#xE83B;}"
+                    x:Uid="/SettingsResources/DbPath">
+                    <Button
+                        Command="{x:Bind viewModel.GetDbFileCommand}"
+                        Style="{ThemeResource AccentButtonStyle}"
+                        x:Uid="/ButtonResources/PickAFile" />
+                </controls:SettingsCard>
+            </StackPanel>
+        </Grid>
     </Grid>
 </Page>
