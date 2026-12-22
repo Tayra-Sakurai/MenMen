@@ -33,7 +33,7 @@
                             HorizontalScrollBarVisibility="Hidden"
                             VerticalScrollMode="Auto"
                             VerticalScrollBarVisibility="Auto">
-                            <StackPanel Spacing="16">
+                            <StackPanel Spacing="0">
                                 <StackPanel Orientation="Horizontal" Spacing="8">
                                     <controls:ValidationControl
                                         PropertyName="Date"
