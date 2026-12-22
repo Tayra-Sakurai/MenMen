@@ -17,7 +17,6 @@
     <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
   </PropertyGroup>
   <ItemGroup>
-    <None Remove="Assets\Metadata\Tayra-Sakurai_MenMen_be86b2.json" />
     <None Remove="Assets\PythonModule\requirements.txt" />
     <None Remove="Assets\PythonRuntime\cpython-3.15.3+20261215-x86_64-pc-windows-msvc-install_only.tar.gz" />
     <None Remove="Converters\GlobalConverters.xaml" />
@@ -97,7 +96,7 @@
     <ProjectReference Include="..\Purirun\Purirun.csproj" />
   </ItemGroup>
   <ItemGroup>
-    <Content Update="Assets\Metadata\Tayra-Sakurai_MenMen_be86b2.json">
+    <Content Update="Assets\Metadata\Tayra-Sakurai_MenMen.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
     <Content Update="Assets\PythonModule\requirements.txt">
@@ -153,7 +152,7 @@
     <PublishReadyToRun Condition="'$(Configuration)' != 'Debug'">True</PublishReadyToRun>
     <PublishTrimmed Condition="'$(Configuration)' == 'Debug'">False</PublishTrimmed>
     <PublishTrimmed Condition="'$(Configuration)' != 'Debug'">True</PublishTrimmed>
-    <Version>1.0.0-beta.3</Version>
+    <Version>1.0.0-beta.4</Version>
     <Authors>Tayra Sakurai</Authors>
     <Copyright>Copyright (C) 2026 Tayra Sakurai</Copyright>
     <PackageReadmeFile>README.md</PackageReadmeFile>
@@ -165,7 +164,7 @@
     <PackageCertificateThumbprint>809E9FDE3749F3A106FDE3004E1F20B1091440FE</PackageCertificateThumbprint>
     <PackageCertificateKeyFile>MenMen_TemporaryKey.pfx</PackageCertificateKeyFile>
     <AppxPackageSigningEnabled>True</AppxPackageSigningEnabled>
-    <AssemblyVersion>1.0.0.5</AssemblyVersion>
-    <FileVersion>1.0.0.5</FileVersion>
+    <AssemblyVersion>1.0.0.6</AssemblyVersion>
+    <FileVersion>1.0.0.6</FileVersion>
   </PropertyGroup>
 </Project>

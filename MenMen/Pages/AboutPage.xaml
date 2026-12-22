@@ -13,7 +13,29 @@
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
-        <TextBlock Style="{ThemeResource TitleTextBlockStyle}" Text="About" />
-        <TextBlock Grid.Row="1" Text="This is the About page" />
+        <TextBlock Style="{ThemeResource TitleTextBlockStyle}" x:Uid="About" />
+        <Grid Grid.Row="1" RowSpacing="20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <ItemsView
+                HorizontalAlignment="Stretch"
+                ItemsSource="{x:Bind viewModel.Packages}"
+                ItemTemplate="{StaticResource SpdxPackageFullTemplate}">
+                <ItemsView.Layout>
+                    <StackLayout Spacing="8" />
+                </ItemsView.Layout>
+            </ItemsView>
+
+            <CommandBar
+                Grid.Row="1">
+                <AppBarButton
+                    x:Uid="/ButtonResources/Load"
+                    Icon="Sync"
+                    Command="{x:Bind viewModel.LoadCommand}" />
+            </CommandBar>
+        </Grid>
     </Grid>
 </Page>

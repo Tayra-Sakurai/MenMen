@@ -54,7 +54,7 @@
                     <table:TableView
                         x:Name="SpecialTableView"
                         Grid.Row="1"
-                        ItemsSource="{x:Bind viewModel.Categories}"
+                        ItemsSource="{x:Bind tableViewSource, Mode=OneWay}"
                         IsReadOnly="True"
                         CanUserResizeColumns="False"
                         d:DataContext="{d:DesignInstance Type=models:Category}"

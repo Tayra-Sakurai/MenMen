@@ -5,6 +5,7 @@ using CommunityToolkit.Mvvm.DependencyInjection;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Controls.Primitives;
+using Microsoft.UI.Xaml.Controls.Tabular;
 using Microsoft.UI.Xaml.Data;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
@@ -31,6 +32,7 @@ namespace MenMen.Pages
     {
         private CategoriesViewModel? viewModel;
         private CategoryViewModel? categoryViewModel;
+        private TableViewSource? tableViewSource;
 
         public CategoriesPage()
         {
@@ -70,6 +72,11 @@ namespace MenMen.Pages
             viewModel.IsActive = true;
             viewModel.IsExpense = false;
             await viewModel.LoadAsync();
+
+            tableViewSource = TableViewSource.From(viewModel.Categories);
+            tableViewSource.ParentBy(
+                ctg => ((Category)ctg).Id,
+                ctg => ((Category)ctg).ParentId);
 
             categoryViewModel = Ioc.Default.GetRequiredService<CategoryViewModel>();
             categoryViewModel.IsActive = true;

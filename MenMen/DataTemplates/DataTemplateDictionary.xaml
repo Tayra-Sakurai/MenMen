@@ -3,5 +3,23 @@
     x:Class="MenMen.DataTemplates.DataTemplateDictionary"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:local="using:MenMen.DataTemplates">
+    xmlns:local="using:MenMen.DataTemplates"
+    xmlns:spdx="using:DemaConsulting.SpdxModel">
+    <DataTemplate
+        x:DataType="spdx:SpdxPackage"
+        x:Key="SpdxPackageFullTemplate">
+        <ItemContainer>
+            <Grid>
+                <Expander Header="{Binding Name}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left">
+                    <Expander.Content>
+                        <StackPanel Spacing="8">
+                            <HyperlinkButton x:Uid="HPLink" NavigateUri="{Binding HomePage}" />
+                            <TextBlock Style="{ThemeResource BodyTextBlockStyle}" Text="{Binding CopyrightText}" />
+                            <TextBlock Style="{ThemeResource BodyTextBlockStyle}" Text="{Binding ConcludedLicense, TargetNullValue={Binding DeclaredLicense}}" />
+                        </StackPanel>
+                    </Expander.Content>
+                </Expander>
+            </Grid>
+        </ItemContainer>
+    </DataTemplate>
 </ResourceDictionary>

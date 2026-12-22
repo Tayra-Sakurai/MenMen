@@ -3,6 +3,7 @@
 
 using CommunityToolkit.Mvvm.DependencyInjection;
 using MenMen.Background;
+using MenMen.ViewModels;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.AI;
 using Microsoft.Extensions.DependencyInjection;
@@ -103,6 +104,8 @@ namespace MenMen
             services.AddTransient<FinancialStatusViewModel>();
             services.AddTransient<ItemsViewModel>();
             services.AddTransient<ItemViewModel>();
+
+            services.AddTransient<DependenciesViewModel>();
 
             return services.BuildServiceProvider();
         }
