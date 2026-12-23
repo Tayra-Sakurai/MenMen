@@ -120,6 +120,12 @@
   <data name="Amount.Header" xml:space="preserve">
     <value>金額</value>
   </data>
+  <data name="Budget.Header" xml:space="preserve">
+    <value>予算</value>
+  </data>
+  <data name="Budget.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>予算額</value>
+  </data>
   <data name="Category.Header" xml:space="preserve">
     <value>分類</value>
   </data>

@@ -117,8 +117,17 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="Actual.Header" xml:space="preserve">
+    <value>実績</value>
+  </data>
   <data name="Amount.Header" xml:space="preserve">
     <value>金額</value>
+  </data>
+  <data name="Budget.Header" xml:space="preserve">
+    <value>予算</value>
+  </data>
+  <data name="CategoriesTable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>分類一覧表</value>
   </data>
   <data name="Category.Header" xml:space="preserve">
     <value>分類</value>

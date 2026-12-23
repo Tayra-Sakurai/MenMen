@@ -12,6 +12,20 @@ namespace Purirun.Models
         public int? ParentId { get; set; }
         public Category? Parent { get; set; }
         public ICollection<Category> Children { get; } = new HashSet<Category>();
+        public ICollection<Item> Items { get; } = new HashSet<Item>();
         public bool IsExpense { get; set; } = false;
+        public double Budget { get; set; } = 0d;
+        public double TotalAmount
+        {
+            get
+            {
+                double itemTotal = Items
+                    .Where(i => i.DateTime > DateTime.Now.AddMonths(-1))
+                    .Sum(i => i.PositiveAmount);
+
+                double childrenTotal = Children.Sum(c => c.TotalAmount);
+                return itemTotal + childrenTotal;
+            }
+        }
     }
 }

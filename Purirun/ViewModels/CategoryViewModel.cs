@@ -5,6 +5,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using CommunityToolkit.Mvvm.Messaging;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.ChangeTracking;
 using Microsoft.Extensions.AI;
 using Purirun.Contexts;
 using Purirun.Messages;
@@ -52,6 +53,14 @@ namespace Purirun.ViewModels
             set => SetProperty(category.Name, value, category, (m, v) => m.Name = v, true);
         }
 
+        [Required]
+        [CustomValidation(typeof(CategoryViewModel), nameof(ValidateBudget))]
+        public double Budget
+        {
+            get => category.Budget;
+            set => SetProperty(category.Budget, value, category, (m, v) => m.Budget = v, true);
+        }
+
         [RelayCommand(AllowConcurrentExecutions = false, CanExecute = nameof(CanSave))]
         private async Task SaveAsync()
         {
@@ -65,6 +74,7 @@ namespace Purirun.ViewModels
             {
                 category.Parent = null;
                 category.Children.Clear();
+                category.Items.Clear();
 
                 context.Update(category);
                 await context.SaveChangesAsync();
@@ -84,12 +94,45 @@ namespace Purirun.ViewModels
             this.category = category;
 
             OnPropertyChanged(nameof(Name));
+            OnPropertyChanged(nameof(Budget));
             ValidateAllProperties();
         }
 
         public void Receive(CategoryInvokedMessage message)
         {
             LoadExistingValue(message.Value);
+        }
+
+        public static ValidationResult? ValidateBudget(double budget, ValidationContext validationContext)
+        {
+            if (budget == double.NaN)
+                return new("Budget must have a value.");
+
+            CategoryViewModel categoryViewModel = (CategoryViewModel)validationContext.ObjectInstance;
+
+            bool isValid = categoryViewModel.IsBudgetValid(budget);
+
+            if (isValid)
+                return ValidationResult.Success;
+
+            return new("The budget must be larger than the total of budgets of child categories.");
+        }
+
+        private bool IsBudgetValid(double budget)
+        {
+            using PurirunContext purirunContext = dbContextFactory.CreateDbContext();
+
+            EntityEntry<Category> entityEntry = purirunContext.Attach(category);
+            double? totalChildrenBudget =
+                entityEntry
+                    .Collection(c => c.Children)
+                    .CurrentValue?
+                    .Sum(c => c.Budget);
+
+            if (totalChildrenBudget is not double totalBudget)
+                return true;
+
+            return budget >= totalBudget;
         }
     }
 }

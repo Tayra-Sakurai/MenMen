@@ -15,7 +15,7 @@ partial class PurirunContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261218011619_InitialCreate";
+    public override string LastMigrationId => "20261223222043_AddBugetColumn";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -27,6 +27,9 @@ partial class PurirunContextModelSnapshot : ModelSnapshot
                 b.Property<int>("Id")
                     .ValueGeneratedOnAdd()
                     .HasColumnType("INTEGER");
+
+                b.Property<double>("Budget")
+                    .HasColumnType("REAL");
 
                 b.Property<bool>("IsDeleted")
                     .HasColumnType("INTEGER");

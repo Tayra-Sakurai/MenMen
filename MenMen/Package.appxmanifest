@@ -13,7 +13,7 @@
   <Identity
     Name="20133c77-0f04-4518-b541-798a86fb58e5"
     Publisher="CN=taira"
-    Version="1.0.0.6" />
+    Version="1.0.0.7" />
 
   <mp:PhoneIdentity PhoneProductId="20133c77-0f04-4518-b541-798a86fb58e5" PhonePublisherId="00000000-0000-0000-0000-000000000000"/>
 

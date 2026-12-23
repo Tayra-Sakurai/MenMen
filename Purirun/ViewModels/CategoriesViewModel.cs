@@ -16,15 +16,9 @@ using System.Text;
 
 namespace Purirun.ViewModels
 {
-    public partial class CategoriesViewModel : ObservableRecipient, IRecipient<CategoryUpdatedMessage>
+    public partial class CategoriesViewModel(IDbContextFactory<PurirunContext> factory) : ObservableRecipient, IRecipient<CategoryUpdatedMessage>
     {
-        private readonly IDbContextFactory<PurirunContext> factory;
-
-        public CategoriesViewModel(IDbContextFactory<PurirunContext> factory)
-            : base()
-        {
-            this.factory = factory;
-        }
+        private readonly IDbContextFactory<PurirunContext> factory = factory;
 
         public ObservableCollection<Category> Categories { get; } = [];
 
@@ -47,14 +41,39 @@ namespace Purirun.ViewModels
 
             Categories.Clear();
 
+            Stack<Category> cStack = new();
+            List<Category> categories = [];
+
             await foreach (
                 Category category in
                 context.Categories
-                .Include(c => c.Parent)
-                .Where(c => c.IsExpense == IsExpense)
-                .AsNoTracking()
-                .AsAsyncEnumerable())
-                Categories.Add(category);
+                    .Where(c => c.IsExpense == IsExpense)
+                    .AsAsyncEnumerable())
+            {
+                cStack.Push(category);
+                categories.Add(category);
+            }
+
+            while (cStack.Count > 0)
+            {
+                Category category = cStack.Pop();
+
+                EntityEntry<Category> entry = context.Entry(category);
+                await entry
+                    .Collection(c => c.Children)
+                    .LoadAsync();
+                await entry
+                    .Collection(c => c.Items)
+                    .LoadAsync();
+
+                foreach (Category category1 in category.Children)
+                    cStack.Push(category1);
+            }
+
+            foreach (Category category2 in categories)
+                Categories.Add(category2);
+
+            Category = null;
         }
 
         [RelayCommand(CanExecute = nameof(CanInvoke))]
