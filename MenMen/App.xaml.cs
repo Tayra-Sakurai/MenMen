@@ -3,6 +3,7 @@
 
 using CommunityToolkit.Mvvm.DependencyInjection;
 using MenMen.Background;
+using MenMen.Services;
 using MenMen.ViewModels;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.AI;
@@ -110,6 +111,9 @@ namespace MenMen
 
             services.AddTransient<DependenciesViewModel>();
             services.AddTransient<SettingsViewModel>();
+
+            services.AddSingleton<IVoicePlayer, MediaPlayerVoicePlayer>();
+            services.AddSingleton<AudioPlayerHost>();
 
             return services.BuildServiceProvider();
         }

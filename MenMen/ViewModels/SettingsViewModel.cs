@@ -45,6 +45,26 @@ namespace MenMen.ViewModels
             }
         }
 
+        public bool VoiceGuideEnabled
+        {
+            get => settings["VoiceGuideEnabled"] is true;
+            set
+            {
+                if (settings["VoiceGuideEnabled"] is not bool enabled)
+                {
+                    settings["VoiceGuideEnabled"] = value;
+                    OnPropertyChanged();
+                    return;
+                }
+
+                if (enabled != value)
+                {
+                    settings["VoiceGuideEnabled"] = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
         [RelayCommand(AllowConcurrentExecutions = false)]
         private async Task GetDbFileAsync()
         {

@@ -22,24 +22,6 @@ namespace MenMen.Pages
         public AboutPage()
         {
             InitializeComponent();
-
-            LoadBtn.PointerEntered += LoadBtn_PointerEntered;
-            LoadBtn.PointerExited += LoadBtn_PointerExited;
-        }
-
-        private void LoadBtn_PointerExited(object sender, Microsoft.UI.Xaml.Input.PointerRoutedEventArgs e)
-        {
-            if (player?.PlaybackSession is not null)
-            {
-                if (player.PlaybackSession.CanPause)
-                    player.Pause();
-            }
-        }
-
-        private async void LoadBtn_PointerEntered(object sender, Microsoft.UI.Xaml.Input.PointerRoutedEventArgs e)
-        {
-            StorageFile storageFile = await StorageFile.GetFileFromApplicationUriAsync(new("ms-appx:///Assets/GuideVoices/sync_guide.wav"));
-            player = await AudioPlayerService.PlayFile(storageFile);
         }
 
         protected override async void OnNavigatedTo(NavigationEventArgs e)

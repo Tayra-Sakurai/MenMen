@@ -1,8 +1,10 @@
 // SPDX-FileCopyrighText: 2026 Tayra Sakurai
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+using CommunityToolkit.Mvvm.DependencyInjection;
 using MenMen.Background;
 using MenMen.Pages;
+using MenMen.Services;
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
@@ -18,6 +20,7 @@ namespace MenMen
 {
     public sealed partial class MainWindow : Window
     {
+        private AudioPlayerHost? audioPlayerHost;
         private bool processLaunched = false;
 
         public MainWindow()
@@ -29,6 +32,19 @@ namespace MenMen
             AppWindow.TitleBar.PreferredHeightOption = TitleBarHeightOption.Tall;
             AppWindow.SetIcon("Assets/AppIcon.ico");
             Closed += MainWindow_Closed;
+
+            RootGrid.Loaded += RootGrid_Loaded;
+        }
+
+        private void RootGrid_Loaded(object sender, RoutedEventArgs e)
+        {
+            if (sender is not UIElement root)
+                return;
+
+            RootGrid.Loaded -= RootGrid_Loaded;
+
+            audioPlayerHost = Ioc.Default.GetRequiredService<AudioPlayerHost>();
+            audioPlayerHost.Attach(root);
         }
 
         private async void MainWindow_Closed(object sender, WindowEventArgs args)
