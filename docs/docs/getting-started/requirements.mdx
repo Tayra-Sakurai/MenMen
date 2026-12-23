@@ -21,11 +21,11 @@ Before installing MenMen, verify that your PC meets the requirements below.
 Whenever you save a **Category**, **Financial Status**, or **Item**, MenMen generates a **128-dimensional embedding vector** locally through Ollama (`http://localhost:11434`, model `qwen3-embedding:8b`). No text or financial data is sent to any external cloud service.
 
 :::tip Verify Ollama before saving
-If Ollama is not running or `qwen3-embedding:8b` is missing, saving new or edited records will fail. See [Troubleshooting](../troubleshooting.md) if you run into connection errors.
+If Ollama is not running or `qwen3-embedding:8b` is missing, saving new or edited records will fail. See [Troubleshooting](../troubleshooting.mdx) if you run into connection errors.
 :::
 
 ## Optional Requirements
 
 - **ONNX Category Model (`model.onnx`)**: Optional. When present at `PathsConfig.OnnxFilePath`, MenMen uses it with ML.NET and ONNX Runtime to reorder category suggestions as you type an item name.
-- **Audio Output Device**: Optional, used when enabling the [Voice Guide](../using-menmen/settings.md#voice-guide).
+- **Audio Output Device**: Optional, used when enabling the [Voice Guide](../using-menmen/settings.mdx#voice-guide).
 
