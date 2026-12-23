@@ -1,0 +1,28 @@
+---
+slug: introducing-menmen
+title: Introducing MenMen — Local-First Personal Finance for Windows 11
+authors: [tayra]
+tags: [announcement, winui, architecture]
+---
+
+Welcome to the official MenMen blog! MenMen is a local-first personal finance application for **Windows 11**, built with **.NET 11**, **Windows App SDK**, and **WinUI**.
+
+Every transaction, payment method balance, category hierarchy, and embedding vector stays strictly on your own PC—no cloud account required.
+
+{/* truncate */}
+
+## Why Local-First?
+
+Personal financial records are deeply private. MenMen stores everything in a local SQLite database (`Purirun.sqlite3`) powered by **Entity Framework Core**, with automatic soft-delete filters (`!IsDeleted`) so accidental removals do not immediately destroy underlying rows.
+
+## Two-Project Solution Design
+
+To keep UI concerns separated from data access and machine learning, the repository is split into two projects inside `MenMen.slnx`:
+
+- **`MenMen/`** — The WinUI desktop application featuring Mica backdrop, native `TableView` controls, `.resw` localization (`ja-JP`), and MSIX packaging.
+- **`Purirun/`** — The reusable core library containing `PurirunContext`, EF Core migrations, models, MVVM ViewModels (`CommunityToolkit.Mvvm`), validation attributes (`DatePast` / `TimePast`), and local AI services.
+
+## Open Source Under GPL-3.0-or-later
+
+MenMen is free and open-source software licensed under **GPL-3.0-or-later**. You can follow development, report bugs, or contribute on [GitHub](https://github.com/Tayra-Sakurai/MenMen).
+

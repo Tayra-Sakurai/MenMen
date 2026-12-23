@@ -1,0 +1,45 @@
+---
+sidebar_position: 2
+---
+
+# Financial Statuses
+
+The **Financial Statuses** page (`残高一覧`) manages your payment methods and accounts—such as cash, bank accounts, or credit cards—and displays their calculated balances.
+
+## Understanding the Table
+
+| Column | UI Label (`ja-JP`) | Description |
+| --- | --- | --- |
+| **Id** | 番号 | Unique internal identifier. |
+| **Name** | 名称 | Display name of the payment method or account. |
+| **Remainder** | 残高 | Current balance computed from all active items linked to this payment method (income adds, expenses subtract). |
+
+## Adding a Payment Method
+
+1. Open **Financial Statuses** (`残高一覧`) from the left navigation pane.
+2. Click **Add** (`追加`) in the bottom command bar.
+3. Enter a clear name in the **Name** (`名称`) text box (required).
+4. Click **Save** (`保存`).
+
+Saving generates a local text embedding via Ollama and writes the payment method to SQLite.
+
+## Editing a Payment Method
+
+1. Select a row in the table.
+2. Click **Invoke / Select** (`選択`) to load it into the **Name** editor below the table.
+3. Update the name and click **Save** (`保存`).
+
+## Removing a Payment Method
+
+1. Select the payment method you want to delete and load it with **Invoke / Select** (`選択`).
+2. Click **Remove / Delete** (`削除`) in the command bar.
+3. In the confirmation flyout, click **Confirm and Delete** (`確認して削除`).
+
+:::warning Soft Delete & Linked Items
+Removing a financial status logically marks it as deleted (`IsDeleted = true`) and hides it from future views. Make sure you intend to remove the selected entry before confirming.
+:::
+
+## Reloading the List
+
+Click **Load / Sync** (`同期`) at any time to refresh payment methods and recalculate every `Remainder` balance from the database.
+

@@ -1,0 +1,32 @@
+---
+sidebar_position: 5
+---
+
+# Settings
+
+Open **Settings** (`設定`) from the bottom of the left navigation pane to configure your database file location and Voice Guide options.
+
+## Database File Location
+
+Under **Database file location** (`データベースファイルの場所`), click **Pick a file** (`ファイルを選択する`) to choose a custom SQLite database file (`.db` or `.sqlite3`, defaulting to `Purirun.sqlite3` in the Documents location suggested by the picker).
+
+By default, MenMen stores its database at:
+
+```text
+<App LocalFolder>\Purirun.sqlite3
+```
+
+:::note Restart after changing the database path
+MenMen reads the configured `DbPath` setting when the application initializes its Entity Framework Core context factory. Restart MenMen after choosing a different database file so the new path takes effect.
+:::
+
+## Voice Guide
+
+Expand **Voice Guide** (`音声読み上げ`) to configure spoken cues for supported controls:
+
+- **Enable Voice Guide** (`音声ガイドを有効化する`) — Toggle between **On** (`有効`) and **Off** (`無効`).
+- **Audio device** (`音声デバイス`) — Choose the Windows audio output device used to play Voice Guide prompts.
+- **Refresh list** (`情報を最新にする` → **Update** / `更新`) — Re-enumerates available audio render devices if you connected headphones or changed output hardware while MenMen is running.
+
+See [Accessibility & Localization](../advanced/accessibility-and-localization.md) for more details on how Voice Guide works.
+

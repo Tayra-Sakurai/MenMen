@@ -1,0 +1,35 @@
+---
+sidebar_position: 3
+---
+
+# Accessibility & Localization
+
+MenMen follows Microsoft's native WinUI design guidelines to keep the interface predictable, maintainable, and accessible.
+
+## Native WinUI & Visual Accessibility
+
+- **System themes & Mica**: Built with WinUI's default `ThemeResource` styling and `MicaBackdrop`, so the app naturally respects Windows Light, Dark, and **High Contrast** themes.
+- **Standard controls**: Uses native controls such as `NavigationView`, `SelectorBar`, `TableView`, `CommandBar`, `Chart`, and Community Toolkit `SettingsCard` / `SettingsExpander`.
+- **Keyboard & screen reader support**: Controls include `AutomationProperties.Name` and `AutomationProperties.FullDescription` resources to support Windows UI Automation (UIA) and keyboard navigation.
+
+For contributor policies, see [`ACCESSIBILITY.md`](https://github.com/Tayra-Sakurai/MenMen/blob/master/ACCESSIBILITY.md).
+
+## Localization
+
+All user-facing strings are stored outside XAML and code-behind in `.resw` resource files under `MenMen/Strings/<locale>/`. The default locale is currently **Japanese (`ja-JP`)**:
+
+- `ButtonResources.resw`
+- `InputResources.resw`
+- `NavigationResources.resw`
+- `Resources.resw`
+- `SettingsResources.resw`
+- `TableResources.resw`
+
+## Voice Guide
+
+MenMen includes a built-in **Voice Guide** system (`AudioPlayerHost` + `MediaPlayerVoicePlayer`) that plays short `.wav` audio prompts when the pointer moves over annotated buttons (for example: Add, Load/Sync, Save, and Delete actions).
+
+- Audio tracks are currently bundled in **Japanese (`ja-JP`)** under `MenMen/Assets/GuideVoices/ja-JP/`.
+- Voice playback can be toggled on or off and routed to a specific audio output device from [Settings](../using-menmen/settings.md#voice-guide).
+- Playback uses debouncing and stops automatically when the pointer leaves the element or window.
+

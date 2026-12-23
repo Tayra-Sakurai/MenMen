@@ -1,0 +1,67 @@
+---
+sidebar_position: 1
+---
+
+# Local AI & Background Engine
+
+MenMen combines local text embeddings, optional ONNX inference, and a companion Python background engine—all running locally on your Windows 11 PC.
+
+## Local Embeddings with Ollama
+
+MenMen configures an `OllamaApiClient` targeting:
+
+- **Endpoint**: `http://localhost:11434`
+- **Model**: `qwen3-embedding:8b`
+- **Vector dimensions**: `128` (`float[128]`)
+
+Vectors are persisted alongside your SQLite records (converted between `float[]` and `byte[]` by `VectorConverter` in `Purirun`). When saving an **Item**, MenMen also appends a JSON Lines entry to `data.jsonl`:
+
+```json
+{"Category": 1, "Item": [0.012, -0.045, "...128 floats..."]}
+```
+
+And updates `config.json` with the active category IDs:
+
+```json
+{
+  "Classes": [1, 2, 3],
+  "NumCategories": 3
+}
+```
+
+## Optional ONNX Category Suggestions
+
+If `model.onnx` exists at `PathsConfig.OnnxFilePath`, MenMen loads it at startup via ML.NET's `PredictionEnginePool<OnnxInput, OnnxOutput>`:
+
+- **Input column**: `"input"` (`float[128]`)
+- **Output column**: `"output"` (float logits over category classes)
+
+When you edit an item's **Name** on the **Item Edit** page, MenMen scores the item and reorders the **Category** dropdown accordingly. If no `model.onnx` file exists, the app simply skips suggestions and continues working normally.
+
+## Background Engine Lifecycle
+
+MenMen coordinates with the local Python package **`men-men-engine-tayra>=0.3`** using two Windows synchronization primitives:
+
+- **Mutex**: `Local\MenMenEngineMutex`
+- **Stop Event**: `Local\MenMenEngineStopEvent`
+
+### On Application Startup
+
+Before opening the SQLite database or applying migrations, `MenMenEngineManager.StopIfRunningAsync()` checks whether `Local\MenMenEngineMutex` already exists. If the background engine is running:
+
+1. MenMen signals `Local\MenMenEngineStopEvent` to request a clean shutdown.
+2. It waits until the engine releases the mutex.
+3. Only then does MenMen migrate and open `Purirun.sqlite3`.
+
+### On Application Exit
+
+When you close the MenMen window:
+
+1. MenMen hides the window and checks if `Local\MenMenEngineMutex` exists.
+2. If no engine instance is running:
+   - Extracts the bundled CPython 3.15.3 runtime (`cpython-3.15.3+20261215-x86_64-pc-windows-msvc-install_only.tar.gz`) into `<App LocalFolder>\python\` if it has not been extracted yet.
+   - Copies `requirements.txt` (`men-men-engine-tayra>=0.3`) into `<App LocalFolder>\project\`.
+   - Runs `python -m pip install -r requirements.txt` and then `python -m men_men_engine_tayra`.
+3. Standard output and error streams are captured in UTF-8 inside `<App LocalFolder>\project\men_men_engine*.log`.
+4. After the process exits, MenMen shuts down completely.
+

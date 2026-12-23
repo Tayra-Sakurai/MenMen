@@ -1,0 +1,48 @@
+---
+sidebar_position: 1
+slug: /intro
+---
+
+# Welcome to MenMen
+
+**MenMen** is a local-first personal finance application for **Windows 11**, built with **.NET 11**, **Windows App SDK**, and **WinUI**. It lets you track income, expenses, payment method balances, and weekly trends while keeping every record, embedding vector, and machine-learning prediction on your own machine.
+
+:::note Early Development
+MenMen is currently in pre-release development (manifest version `1.0.0.6`). Core pages—including **Home**, **Categories**, **Financial Statuses**, **Items**, **About**, and **Settings**—are implemented, and features continue to evolve. The default application UI is currently localized in Japanese (`ja-JP`).
+:::
+
+## Key Features
+
+- **Local SQLite storage** — All categories, financial statuses, and transactions are stored locally in `Purirun.sqlite3` via Entity Framework Core with soft-delete support.
+- **Weekly cash-flow chart** — The **Home** page plots weekly income and expenses across the current calendar year.
+- **Hierarchical categories** — Organize income and expense categories separately with optional parent/child relationships.
+- **Payment method balances** — Track accounts and payment methods and see the running balance calculated automatically from recorded items.
+- **Filtering and validation** — Filter transactions by category and payment method, sort by date or name, and catch invalid inputs (such as future timestamps or negative amounts) before saving.
+- **Local AI with Ollama** — Generates 128-dimensional text embeddings locally using `qwen3-embedding:8b` whenever you save a record, and optionally reorders category suggestions using a local ONNX model.
+- **Voice Guide & native WinUI accessibility** — Built with native Windows 11 controls, Mica backdrop, high-contrast support, and optional spoken Voice Guide playback.
+- **Dependency transparency** — View bundled third-party SPDX package and license metadata directly on the **About** page.
+
+## Navigation Overview
+
+Use the left navigation pane inside MenMen to move between pages:
+
+| Page | UI Label (`ja-JP`) | Guide |
+| --- | --- | --- |
+| **Home** | ホーム | [Home Dashboard](./using-menmen/home-dashboard.md) |
+| **Categories** | 分類 | [Categories](./using-menmen/categories.md) |
+| **Financial Statuses** | 残高一覧 | [Financial Statuses](./using-menmen/financial-statuses.md) |
+| **Items** | 項目 / 項目一覧 | [Items (Income & Expenses)](./using-menmen/items.md) |
+| **About** | 情報 | [About & Licenses](./using-menmen/about-and-licenses.md) |
+| **Settings** | 設定 | [Settings](./using-menmen/settings.md) |
+
+## Next Steps
+
+1. Check [Requirements](./getting-started/requirements.md) to make sure Windows 11 and Ollama are ready.
+2. Follow [Installation](./getting-started/installation.md) to install MenMen and pull the embedding model.
+3. Read the [User Guide](./using-menmen/financial-statuses.md) to set up payment methods, categories, and your first transaction.
+4. Explore [Local AI & Background Engine](./advanced/local-ai-and-engine.md) if you want to understand how embeddings, ONNX models, and `men-men-engine-tayra` work together.
+
+## License
+
+MenMen is free software licensed under the **GNU General Public License v3.0 or later (GPL-3.0-or-later)**. Copyright © 2026 Tayra Sakurai.
+

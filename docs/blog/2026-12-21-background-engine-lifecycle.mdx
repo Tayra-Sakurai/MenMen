@@ -1,0 +1,31 @@
+---
+slug: background-engine-lifecycle
+title: Coordinating the Local Python Background Engine Safely
+authors: [tayra]
+tags: [local-ai, architecture]
+---
+
+To train and update local models without slowing down the WinUI desktop experience, MenMen hands off background processing to its companion Python package, **`men-men-engine-tayra`**, when the app closes—and cleanly stops it before opening the database on the next launch.
+
+{/* truncate */}
+
+## Synchronizing With Named Primitives
+
+`MenMenEngineManager` coordinates startup and shutdown using two Windows synchronization objects:
+
+- `Local\MenMenEngineMutex` — Tracks whether an engine instance is already running.
+- `Local\MenMenEngineStopEvent` — Signals a running engine to stop gracefully.
+
+Before applying EF Core migrations or opening `Purirun.sqlite3`, `App.OnLaunched` calls `MenMenEngineManager.StopIfRunningAsync()`, ensuring the app and background engine never collide on shared files.
+
+## Bundled CPython Runtime & UTF-8 Logging
+
+On exit, if no engine instance is running, MenMen:
+
+1. Hides the main window and extracts the bundled **CPython 3.15.3** runtime into `<App LocalFolder>\python\` (first run only).
+2. Copies `requirements.txt` (`men-men-engine-tayra>=0.3`) into `<App LocalFolder>\project\`.
+3. Runs `pip install` and launches `python -m men_men_engine_tayra` without opening a console window.
+4. Captures standard output and standard error in **UTF-8** inside `men_men_engine*.log` under `<App LocalFolder>\project\`.
+
+Using explicit UTF-8 stream encoding ensures non-ASCII paths and Japanese text appear cleanly in logs for easier troubleshooting.
+

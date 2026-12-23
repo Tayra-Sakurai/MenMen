@@ -1,0 +1,32 @@
+---
+slug: completing-core-pages-and-voice-guides
+title: Completing Home, Settings, About, and the Voice Guide System
+authors: [tayra]
+tags: [winui, accessibility, announcement]
+---
+
+Over the last couple of days, MenMen crossed a major milestone: the remaining shell pages—**Home**, **About**, and **Settings**—are now implemented, alongside a brand-new **Voice Guide** accessibility system powered by native Windows media APIs.
+
+{/* truncate */}
+
+## Weekly Cash-Flow Chart on Home
+
+The **Home** page (`ホーム`) now renders a native WinUI `Chart` with two `LineSeries` plots—**Income** (`収入`) and **Expense** (`支出`)—grouped week by week (starting Sunday) across the current calendar year. Data markers and labels make it easy to scan weekly totals at a glance, and **Load / Sync** (`同期`) recalculates the chart on demand.
+
+## Dependency Transparency on About
+
+The **About** page (`情報`) loads MenMen's bundled SPDX document (`Tayra-Sakurai_MenMen.json`) using `DemaConsulting.SpdxModel` and displays all third-party packages and license metadata sorted alphabetically by name.
+
+## Settings & Custom Database Paths
+
+The **Settings** page (`設定`) now uses Community Toolkit `SettingsCard` and `SettingsExpander` controls to keep configuration native and consistent with Windows 11:
+
+- **Database file location** — Pick a custom `.db` or `.sqlite3` file (applied on next launch).
+- **Voice Guide** — Toggle spoken guidance on or off, choose a specific Windows audio render device, and refresh the device list at any time.
+
+## Built-In Voice Guide Support
+
+MenMen now includes an attached `VoiceGuide.VoiceGuideKey` property paired with `AudioPlayerHost` and `MediaPlayerVoicePlayer`. Moving the pointer over annotated buttons triggers debounced `.wav` audio cues (currently provided in Japanese, `ja-JP`) and automatically stops playback when the pointer leaves the control.
+
+Explore the updated [User Guide](/docs/intro) to try out every page and setting.
+

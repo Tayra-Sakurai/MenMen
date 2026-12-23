@@ -1,0 +1,53 @@
+---
+sidebar_position: 3
+---
+
+# Categories
+
+The **Categories** page (`分類`) lets you organize income and expense transactions into a hierarchy of categories and subcategories.
+
+## Switching Between Income and Expense
+
+Use the selector bar at the top of the page to switch between:
+
+- **Expense** (`支出`)
+- **Income** (`収入`)
+
+The list reloads automatically to show only categories of the selected type.
+
+## Understanding the Hierarchical Table
+
+| Column | UI Label (`ja-JP`) | Description |
+| --- | --- | --- |
+| **Id** | 番号 | Unique internal identifier. |
+| **Parent** | 親分類 | Name of the parent category (empty for top-level categories). Click the column header to cycle sorting (ascending, descending, none). |
+| **Name** | 名称 | Category name. Click the column header to cycle sorting. |
+
+## Adding a Top-Level or Child Category
+
+1. Select **Expense** (`支出`) or **Income** (`収入`) at the top of the page.
+2. If you want to create a **child category**, select its parent row in the table first. (Leave nothing selected to create a top-level category.)
+3. Click **Add** (`追加`).
+4. Enter a required name in the **Name** (`名称`) text box.
+5. Click **Save** (`保存`).
+
+When saving, MenMen:
+
+1. Generates a 128-dimensional embedding via Ollama.
+2. Stores the category in SQLite.
+3. Updates `config.json` with the current list of category class IDs (`Classes` and `NumCategories`) for machine-learning training.
+
+## Editing a Category
+
+1. Select a category row in the table.
+2. Click **Invoke / Select** (`選択`) to load it into the **Name** editor.
+3. Change the name and click **Save** (`保存`).
+
+## Reloading Categories
+
+Click **Load / Sync** (`同期`) in the command bar to reload the current list from the database.
+
+:::tip Recommended setup order
+Before recording your first transaction, create at least one **Financial Status** and at least one **Category** for the transaction type (Expense or Income).
+:::
+

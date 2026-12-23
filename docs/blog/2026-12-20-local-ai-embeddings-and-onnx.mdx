@@ -1,0 +1,35 @@
+---
+slug: local-ai-embeddings-and-onnx
+title: On-Device Embeddings with Ollama and Optional ONNX Suggestions
+authors: [tayra]
+tags: [local-ai, architecture]
+---
+
+Personal finance apps often ask you to send transaction descriptions to a remote API for smart categorization. MenMen takes the opposite approach: it generates **128-dimensional embeddings locally** using [Ollama](https://ollama.com/) and supports optional **ONNX Runtime** category suggestions via ML.NET.
+
+{/* truncate */}
+
+## How Embeddings Are Generated
+
+When you save a category, financial status, or item, `Purirun` calls Ollama at `http://localhost:11434` using the `qwen3-embedding:8b` model configured for `128` dimensions.
+
+- Vectors are stored directly in SQLite by converting `float[]` to `byte[]` with `VectorConverter`.
+- For each saved item, `PurirunDataEntryService` also appends a labeled JSON Lines entry (`Category` ID + `Item` vector) to `data.jsonl`.
+- Category class metadata (`Classes` and `NumCategories`) is kept up to date in `config.json`.
+
+## Optional Category Reordering with ONNX
+
+If a trained `model.onnx` file is present in the configured ONNX directory, MenMen loads it at startup via `PredictionEnginePool<OnnxInput, OnnxOutput>` (`"input"` → `"output"`). Typing an item name on the **Item Edit** page scores the item and reorders the **Category** dropdown so the strongest matches rise to the top.
+
+When `model.onnx` is not present, MenMen simply skips reordering and everything else works seamlessly.
+
+## Configurable Paths via `PathsConfig`
+
+By default, ML and config files live under `%USERPROFILE%\Documents\MenMen`. Power users can override individual paths using environment variables:
+
+- `MEN_MEN_CONFIG_DATA_PATH`
+- `MEN_MEN_DATA_PATH`
+- `MEN_MEN_ONNX_PATH`
+
+See the [Local AI & Background Engine guide](/docs/advanced/local-ai-and-engine) for the full technical overview.
+

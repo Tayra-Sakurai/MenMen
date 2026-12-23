@@ -1,0 +1,50 @@
+---
+sidebar_position: 2
+---
+
+# Installation
+
+Pre-built versions of MenMen are distributed as **MSIX** packages signed with a self-signed certificate.
+
+## 1. Download the Release
+
+1. Visit the [MenMen GitHub Releases page](https://github.com/Tayra-Sakurai/MenMen/releases).
+2. Download the latest **MSIX** installer package and its accompanying **certificate** file.
+
+## 2. Trust the Signing Certificate
+
+Because pre-release builds use a self-signed certificate, Windows must trust the certificate before installing the MSIX package:
+
+1. Open the downloaded certificate file.
+2. Select **Install Certificate...**
+3. Choose **Local Machine** and click **Next**.
+4. Select **Place all certificates in the following store**, then browse to **Trusted People** or **Trusted Root Certification Authorities**.
+5. Complete the wizard to install the certificate.
+
+## 3. Install MenMen
+
+1. Double-click the downloaded `.msix` file.
+2. Click **Install** in the App Installer window.
+3. Launch **MenMen** from the Start menu after installation finishes.
+
+## 4. Set Up Ollama & the Embedding Model
+
+1. Download and install the latest version of [Ollama](https://ollama.com/download).
+2. Make sure Ollama is running locally (it listens on `http://localhost:11434` by default).
+3. Open PowerShell or Windows Terminal and pull the embedding model:
+
+```powershell
+ollama pull qwen3-embedding:8b
+```
+
+4. Confirm the model is available:
+
+```powershell
+ollama list
+```
+
+## First Launch & First Exit
+
+- On **first launch**, MenMen creates the shared data directories under `%USERPROFILE%\Documents\MenMen` (unless overridden via environment variables) and applies Entity Framework Core migrations to initialize `Purirun.sqlite3`.
+- On **first exit**, after closing the window, MenMen hides the window and starts its background setup to extract the bundled CPython runtime and install `men-men-engine-tayra>=0.3`. Keep an internet connection available for that first exit so `pip` can finish installing the engine. See [Local AI & Background Engine](../advanced/local-ai-and-engine.md) for details.
+

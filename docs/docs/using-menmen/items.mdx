@@ -1,0 +1,70 @@
+---
+sidebar_position: 4
+---
+
+# Items (Income & Expenses)
+
+The **Items** page (`項目一覧`) lists your recorded income and expense transactions, lets you filter and sort them, and opens the **Item Edit** page (`項目を編集`) to create, update, or delete entries.
+
+## Viewing and Sorting Transactions
+
+1. Open **Items** (`項目`) from the left navigation pane.
+2. Switch between **Expense** (`支出`) and **Income** (`収入`) using the selector bar at the top.
+3. By default, items are ordered newest first by date and time. You can click the **Date** (`日付`) or **Item Name** (`項目名`) column headers to cycle sorting (ascending, descending, none).
+
+| Column | UI Label (`ja-JP`) | Description |
+| --- | --- | --- |
+| **Id** | 番号 | Unique internal identifier. |
+| **Date** | 日付 | Transaction date. |
+| **Time** | 時刻 | Transaction time. |
+| **Category** | 分類 | Assigned category name. |
+| **Item Name** | 項目名 | Description of the transaction. |
+| **Payment Method** | 決済手段 | Financial status/account used. |
+| **Amount** | 金額 | Transaction amount (displayed as a positive value). |
+
+## Filtering Transactions
+
+Below the table, two dropdown filters are available:
+
+- **Category** (`分類`) — Filtered to the active Expense/Income tab.
+- **Payment Method** (`決済手段`) — Lists all active financial statuses.
+
+Select a category, a payment method, or both, then click **Filter** (`絞り込み`) in the command bar. To clear the filters and reload all items for the current tab, click **Load / Sync** (`同期`).
+
+## Adding or Editing an Item
+
+- To create a new entry, click **Add** (`追加`) on the **Items** page.
+- To edit an existing entry, select its row in the table and click **Invoke / Select** (`選択`).
+
+Both actions open the **Item Edit** page (`項目を編集`) with the following fields:
+
+| Field | UI Label (`ja-JP`) | Validation Rules |
+| --- | --- | --- |
+| **Date** | 日付 | Required. Combined date and time must be in the **past**. |
+| **Time** | 時刻 | Required. Combined date and time must be in the **past**. |
+| **Category** | 分類 | Required. Shows categories matching the item's Expense or Income type. |
+| **Payment Method** | 決済手段 | Required. Select an active financial status. |
+| **Item Name** | 項目名 | Required. |
+| **Amount** | 金額 | Must be `0` or greater (stored internally as negative for expenses and positive for income). |
+
+:::info Smart Category Reordering
+If a trained ONNX model (`model.onnx`) is present in your ONNX folder, changing the **Item Name** automatically scores the item and reorders the **Category** dropdown so likely matches appear near the top.
+:::
+
+## Saving an Item
+
+When all validation checks pass, the **Save** (`保存`) button becomes enabled. Clicking **Save** performs these steps locally:
+
+1. Generates a **128-dimensional embedding** from the item name via Ollama.
+2. Appends a labeled record (`Category` ID and `Item` embedding vector) to `data.jsonl`.
+3. Updates `config.json` with any new category IDs.
+4. Saves the item to SQLite and navigates back to the **Items** list.
+
+## Deleting an Item
+
+1. Open the item in the **Item Edit** page.
+2. Click **Delete** (`削除`) in the bottom command bar.
+3. Confirm in the flyout by clicking **Confirm and Delete** (`確認して削除`).
+
+Items are **soft-deleted** (`IsDeleted = true`), so they disappear from the app UI and balance calculations without physically destroying the database row immediately.
+

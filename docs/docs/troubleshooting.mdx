@@ -1,0 +1,56 @@
+---
+sidebar_position: 5
+---
+
+# Troubleshooting
+
+Common issues and how to resolve them when using MenMen.
+
+## Saving fails or hangs
+
+MenMen generates a 128-dimensional embedding via **Ollama** every time you save a Category, Financial Status, or Item.
+
+1. Make sure Ollama is running and reachable at `http://localhost:11434`.
+2. Verify that `qwen3-embedding:8b` is downloaded:
+   ```powershell
+   ollama list
+   ```
+   If it is missing, pull it:
+   ```powershell
+   ollama pull qwen3-embedding:8b
+   ```
+
+## The Save button is disabled
+
+The **Save** button is disabled while validation errors exist:
+
+- **Name / Item Name**: Cannot be empty.
+- **Category & Payment Method** (Item Edit): Both must be selected.
+- **Date & Time** (Item Edit): The combined date and time must be strictly **in the past**.
+- **Amount** (Item Edit): Must be `0` or greater.
+
+## Category suggestions do not appear when typing an item name
+
+ONNX category reordering is optional and only activates when a trained `model.onnx` file exists at `PathsConfig.OnnxFilePath` (by default `%USERPROFILE%\Documents\MenMen\onnx\model.onnx`) at **startup**. After adding or replacing `model.onnx`, restart MenMen.
+
+## Changes to the database file path did not take effect
+
+MenMen configures its Entity Framework Core database connection using the saved `DbPath` setting on startup. After choosing a new `.db` or `.sqlite3` file in **Settings**, close and reopen MenMen.
+
+## Background engine installation or exit issues
+
+When MenMen closes, it installs or runs `men-men-engine-tayra` in the background and logs output in UTF-8. Check the most recent log file under:
+
+```text
+<App LocalFolder>\project\men_men_engine*.log
+```
+
+If this is your first exit, ensure your PC has internet access so `pip` can download `men-men-engine-tayra>=0.3`.
+
+## Voice Guide plays on the wrong speakers (or not at all)
+
+1. Open **Settings** → **Voice Guide**.
+2. Confirm **Enable Voice Guide** (`音声ガイドを有効化する`) is switched **On** (`有効`).
+3. Click **Update** (`更新`) next to **Refresh list** (`情報を最新にする`) if you plugged in a new headset or speaker after launching MenMen.
+4. Select your preferred device under **Audio device** (`音声デバイス`).
+

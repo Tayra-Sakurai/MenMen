@@ -1,0 +1,25 @@
+announcement:
+  label: Announcement
+  permalink: /announcement
+  description: Project news and major milestones for MenMen.
+
+architecture:
+  label: Architecture
+  permalink: /architecture
+  description: Design notes covering Purirun, SQLite, and the WinUI shell.
+
+local-ai:
+  label: Local AI
+  permalink: /local-ai
+  description: On-device embeddings with Ollama, ONNX inference, and the background engine.
+
+winui:
+  label: WinUI
+  permalink: /winui
+  description: Native Windows 11 interface updates built with Windows App SDK and .NET 11.
+
+accessibility:
+  label: Accessibility
+  permalink: /accessibility
+  description: Voice Guide, UIA, high-contrast support, and localization improvements.
+

@@ -1,0 +1,9 @@
+{
+  "label": "Local AI & Data",
+  "position": 4,
+  "link": {
+    "type": "generated-index",
+    "description": "Learn how MenMen stores data locally, generates embeddings with Ollama, loads ONNX models, and coordinates its background engine."
+  }
+}
+

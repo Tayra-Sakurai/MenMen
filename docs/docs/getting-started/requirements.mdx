@@ -1,0 +1,31 @@
+---
+sidebar_position: 1
+---
+
+# Requirements
+
+Before installing MenMen, verify that your PC meets the requirements below.
+
+## System Requirements
+
+| Component | Requirement |
+| --- | --- |
+| **Operating System** | Windows 11 (version 21H2 / build `10.0.22000.0` or later; tested up to `10.0.26226.0`) |
+| **.NET & Windows App SDK** | Bundled (self-contained). You do **not** need to install .NET separately. |
+| **Local AI Server** | [Ollama](https://ollama.com/download) running locally on `http://localhost:11434` |
+| **Embedding Model** | `qwen3-embedding:8b` pulled in Ollama |
+| **Internet Access** | Required **only on first exit** so the bundled Python runtime can install `men-men-engine-tayra>=0.3` via `pip` |
+
+## Why Ollama Is Required
+
+Whenever you save a **Category**, **Financial Status**, or **Item**, MenMen generates a **128-dimensional embedding vector** locally through Ollama (`http://localhost:11434`, model `qwen3-embedding:8b`). No text or financial data is sent to any external cloud service.
+
+:::tip Verify Ollama before saving
+If Ollama is not running or `qwen3-embedding:8b` is missing, saving new or edited records will fail. See [Troubleshooting](../troubleshooting.md) if you run into connection errors.
+:::
+
+## Optional Requirements
+
+- **ONNX Category Model (`model.onnx`)**: Optional. When present at `PathsConfig.OnnxFilePath`, MenMen uses it with ML.NET and ONNX Runtime to reorder category suggestions as you type an item name.
+- **Audio Output Device**: Optional, used when enabling the [Voice Guide](../using-menmen/settings.md#voice-guide).
+
