@@ -39,7 +39,7 @@
             SelectionChanged="NavView_SelectionChanged">
             <NavigationView.MenuItems>
                 <NavigationViewItem
-                    Content="Home"
+                    x:Uid="/NavigationResources/Home"
                     IsSelected="True"
                     Tag="home">
                     <NavigationViewItem.Icon>
@@ -64,7 +64,7 @@
                     x:Uid="/NavigationResources/Items"
                     Tag="items"
                     Icon="AllApps" />
-                <NavigationViewItem Content="About" Tag="about">
+                <NavigationViewItem x:Uid="/NavigationResources/About" Tag="about">
                     <NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xEA3A;" />
                     </NavigationViewItem.Icon>

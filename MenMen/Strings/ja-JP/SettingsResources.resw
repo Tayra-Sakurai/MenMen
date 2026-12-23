@@ -123,4 +123,22 @@
   <data name="DbPath.Header" xml:space="preserve">
     <value>データベースファイルの場所</value>
   </data>
+  <data name="VoiceGuide.Description" xml:space="preserve">
+    <value>音声でボタンなどの各要素の内容を読み上げます。</value>
+  </data>
+  <data name="VoiceGuide.Header" xml:space="preserve">
+    <value>音声読み上げ</value>
+  </data>
+  <data name="VoiceGuideDevice.Description" xml:space="preserve">
+    <value>再生に用いるデバイスを選択します。</value>
+  </data>
+  <data name="VoiceGuideDevice.Header" xml:space="preserve">
+    <value>音声デバイス</value>
+  </data>
+  <data name="VoiceGuideEnabled.Header" xml:space="preserve">
+    <value>音声ガイドを有効化する</value>
+  </data>
+  <data name="VoiceGuideListUpdate.Header" xml:space="preserve">
+    <value>情報を最新にする</value>
+  </data>
 </root>

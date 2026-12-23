@@ -4,6 +4,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
+using Windows.Devices.Enumeration;
 using Windows.Media.Core;
 using Windows.Media.Playback;
 
@@ -24,6 +25,24 @@ namespace MenMen.Services
         private DateTimeOffset lastPlayedAt = DateTimeOffset.MinValue;
 
         public bool IsEnabled { get; set; } = true;
+        public string? DeviceId
+        {
+            get => mediaPlayer.AudioDevice.Id;
+            set
+            {
+                if (string.IsNullOrWhiteSpace(value))
+                    return;
+
+                SetDeviceAsync(value).ConfigureAwait(false);
+            }
+        }
+
+        private async Task SetDeviceAsync(string deviceId)
+        {
+            DeviceInformation deviceInformation = await DeviceInformation.CreateFromIdAsync(deviceId);
+
+            mediaPlayer.AudioDevice = deviceInformation;
+        }
 
         public void PlayKey(string key)
         {
@@ -44,17 +63,16 @@ namespace MenMen.Services
                     return;
 
                 MediaSource source = MediaSource.CreateFromUri(uri);
+                mediaPlayer.Pause();
+                mediaPlayer.Source = source;
 
-                if (mediaPlayer.PlaybackSession is not null)
-                {
-                    if (mediaPlayer.PlaybackSession.CanPause)
-                        mediaPlayer.Pause();
-                    mediaPlayer.Source = source;
-                    mediaPlayer.PlaybackSession.Position = TimeSpan.Zero;
-                    TimeSpan duration = source.Duration ?? TimeSpan.Zero;
-                    lastPlayedAt = now + duration;
-                    mediaPlayer.Play();
-                }
+                mediaPlayer.PlaybackSession.Position = TimeSpan.Zero;
+
+                TimeSpan duration = source.Duration ?? TimeSpan.Zero;
+                lastPlayedAt = now + duration;
+                mediaPlayer.Play();
+
+                lastKey = key;
             }
         }
 
@@ -65,9 +83,7 @@ namespace MenMen.Services
                 if (disposed)
                     return;
 
-                if (mediaPlayer.PlaybackSession is not null &&
-                    mediaPlayer.PlaybackSession.CanPause)
-                    mediaPlayer.Pause();
+                mediaPlayer.Pause();
 
                 lastKey = null;
                 lastPlayedAt = DateTimeOffset.UtcNow;

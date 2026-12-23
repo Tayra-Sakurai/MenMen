@@ -26,6 +26,33 @@
                         Style="{ThemeResource AccentButtonStyle}"
                         x:Uid="/ButtonResources/PickAFile" />
                 </controls:SettingsCard>
+
+                <controls:SettingsExpander
+                    HeaderIcon="{ui:FontIcon Glyph=&#xED4D;}"
+                    x:Uid="/SettingsResources/VoiceGuide">
+                    <controls:SettingsExpander.Items>
+                        <controls:SettingsCard
+                            x:Uid="/SettingsResources/VoiceGuideEnabled">
+                            <ToggleSwitch
+                                x:Uid="/InputResources/EnabledSwitch"
+                                IsOn="{x:Bind viewModel.VoiceGuideEnabled, Mode=TwoWay}" />
+                        </controls:SettingsCard>
+                        <controls:SettingsCard
+                            x:Uid="/SettingsResources/VoiceGuideDevice">
+                            <ComboBox
+                                ItemsSource="{x:Bind viewModel.DeviceInformation}"
+                                SelectedItem="{x:Bind viewModel.Device, Mode=TwoWay}"
+                                DisplayMemberPath="Name" />
+                        </controls:SettingsCard>
+                        <controls:SettingsCard
+                            x:Uid="/SettingsResources/VoiceGuideListUpdate">
+                            <Button
+                                x:Uid="/ButtonResources/Update"
+                                Style="{ThemeResource AccentButtonStyle}"
+                                Command="{x:Bind viewModel.LoadCommand}" />
+                        </controls:SettingsCard>
+                    </controls:SettingsExpander.Items>
+                </controls:SettingsExpander>
             </StackPanel>
         </Grid>
     </Grid>

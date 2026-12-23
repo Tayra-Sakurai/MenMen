@@ -25,11 +25,12 @@ namespace MenMen.Pages
             InitializeComponent();
         }
 
-        protected override void OnNavigatedTo(NavigationEventArgs e)
+        protected override async void OnNavigatedTo(NavigationEventArgs e)
         {
             base.OnNavigatedTo(e);
 
             viewModel = Ioc.Default.GetRequiredService<SettingsViewModel>();
+            await viewModel.LoadAsync();
         }
 
         private static async Task<IStorageFile?> PickFileAsync()

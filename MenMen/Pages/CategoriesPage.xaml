@@ -9,6 +9,7 @@
     xmlns:table="using:Microsoft.UI.Xaml.Controls.Tabular"
     xmlns:models="using:Purirun.Models"
     xmlns:controls="using:MenMen.Templates"
+    xmlns:vg="using:MenMen.VoiceGuides"
     mc:Ignorable="d">
 
     <Grid
@@ -98,19 +99,23 @@
                 Grid.Row="2"
                 DefaultLabelPosition="Bottom">
                 <AppBarButton
+                    vg:VoiceGuide.VoiceGuideKey="Load"
                     x:Uid="/ButtonResources/Load"
                     Command="{x:Bind viewModel.LoadCommand}"
                     Icon="Sync" />
                 <AppBarButton
+                    vg:VoiceGuide.VoiceGuideKey="Detail"
                     x:Uid="/ButtonResources/Invoke"
                     Command="{x:Bind viewModel.InvokeCommand}"
                     Icon="More" />
                 <AppBarButton
+                    vg:VoiceGuide.VoiceGuideKey="Add"
                     x:Uid="/ButtonResources/Add"
                     Command="{x:Bind viewModel.AddCommand}"
                     Icon="Add" />
                 <AppBarSeparator />
                 <AppBarButton
+                    vg:VoiceGuide.VoiceGuideKey="Save"
                     x:Uid="/ButtonResources/Save"
                     Command="{x:Bind categoryViewModel.SaveCommand}"
                     Icon="Save" />

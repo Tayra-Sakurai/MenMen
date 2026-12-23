@@ -12,5 +12,6 @@ namespace MenMen.Services
         void Stop();
         void PlayKey(string key);
         bool IsEnabled { get; set; }
+        string? DeviceId { get; set; }
     }
 }

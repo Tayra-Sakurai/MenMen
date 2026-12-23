@@ -112,7 +112,12 @@ namespace MenMen
             services.AddTransient<DependenciesViewModel>();
             services.AddTransient<SettingsViewModel>();
 
-            services.AddSingleton<IVoicePlayer, MediaPlayerVoicePlayer>();
+            services.AddSingleton<IVoicePlayer, MediaPlayerVoicePlayer>(
+                sp => new()
+                {
+                    IsEnabled = settings["VoiceGuideEnabled"] is true,
+                    DeviceId = settings["DeviceId"] as string,
+                });
             services.AddSingleton<AudioPlayerHost>();
 
             return services.BuildServiceProvider();
