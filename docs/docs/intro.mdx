@@ -8,14 +8,14 @@ slug: /intro
 **MenMen** is a local-first personal finance application for **Windows 11**, built with **.NET 11**, **Windows App SDK**, and **WinUI**. It lets you track income, expenses, payment method balances, and weekly trends while keeping every record, embedding vector, and machine-learning prediction on your own machine.
 
 :::note Early Development
-MenMen is currently in pre-release development (manifest version `1.0.0.6`). Core pages—including **Home**, **Categories**, **Financial Statuses**, **Items**, **About**, and **Settings**—are implemented, and features continue to evolve. The default application UI is currently localized in Japanese (`ja-JP`).
+MenMen is currently in pre-release development (`1.0.0-beta.5` / manifest version `1.0.0.7`). Core pages—including **Home**, **Categories**, **Financial Statuses**, **Items**, **About**, and **Settings**—are implemented, and features continue to evolve. The default application UI is currently localized in Japanese (`ja-JP`).
 :::
 
 ## Key Features
 
 - **Local SQLite storage** — All categories, financial statuses, and transactions are stored locally in `Purirun.sqlite3` via Entity Framework Core with soft-delete support.
 - **Weekly cash-flow chart** — The **Home** page plots weekly income and expenses across the current calendar year.
-- **Hierarchical categories** — Organize income and expense categories separately with optional parent/child relationships.
+- **Hierarchical categories & budgets** — Organize income and expense categories separately with parent/child relationships, assign category budgets with child-sum validation, and track rolling past-month **Actual** totals recursively across subcategories.
 - **Payment method balances** — Track accounts and payment methods and see the running balance calculated automatically from recorded items.
 - **Filtering and validation** — Filter transactions by category and payment method, sort by date or name, and catch invalid inputs (such as future timestamps or negative amounts) before saving.
 - **Local AI with Ollama** — Generates 128-dimensional text embeddings locally using `qwen3-embedding:8b` whenever you save a record, and optionally reorders category suggestions using a local ONNX model.

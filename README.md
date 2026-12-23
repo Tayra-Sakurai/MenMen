@@ -3,7 +3,9 @@
 MenMen is a local-first personal finance application for Windows 11 built with **.NET 11**, **Windows App SDK**, and **WinUI**. All financial records, text embeddings, and optional machine-learning category predictions stay on your machine.
 
 > [!NOTE]
-> Early development (pre-release). Core management screens are functional, while the **Home** and **Settings** pages are currently placeholders.
+> Early development (pre-release `1.0.0-beta.5` / manifest version `1.0.0.7`). All core pages—**Home**, **Categories**, **Financial Statuses**, **Items**, **About**, and **Settings**—are implemented, and features continue to evolve. The default application UI is currently localized in Japanese (`ja-JP`).
+>
+> Full user guides and development blog posts are available on the [MenMen documentation site](https://tayra-sakurai.github.io/MenMen/).
 
 ## Table of Contents
 
@@ -13,9 +15,11 @@ MenMen is a local-first personal finance application for Windows 11 built with *
   - [Building from Source](#building-from-source)
 - [Installation](#installation)
 - [Usage](#usage)
+  - [Home Dashboard](#home-dashboard)
   - [Financial Statuses (Payment Methods)](#financial-statuses-payment-methods)
-  - [Categories](#categories)
+  - [Categories & Budgets](#categories--budgets)
   - [Items (Income & Expenses)](#items-income--expenses)
+  - [Settings](#settings)
   - [Local AI & Background Engine](#local-ai--background-engine)
   - [About & Dependencies](#about--dependencies)
 - [Data Storage & Configuration](#data-storage--configuration)
@@ -28,15 +32,17 @@ MenMen is a local-first personal finance application for Windows 11 built with *
 
 ## Features
 
-- **Local SQLite storage**: Persists categories, financial statuses (payment methods), and income/expense transactions locally via Entity Framework Core (`PurirunContext`) with soft-delete support.
-- **Hierarchical categories**: Organize income and expense categories with parent/child relationships and separate views for each type.
-- **Financial status tracking**: Track payment methods/accounts and their remaining balances.
+- **Local SQLite storage**: Persists categories, financial statuses (payment methods), and income/expense transactions locally via Entity Framework Core (`PurirunContext`) with soft-delete support and configurable database file location.
+- **Weekly cash-flow chart**: Plots weekly income and expense totals across the current calendar year on the **Home** page.
+- **Hierarchical categories & budgets**: Organize income and expense categories with parent/child relationships, assign per-category budgets with child-sum validation, and track rolling past-month actual totals (`TotalAmount`) recursively across subcategories.
+- **Financial status tracking**: Track payment methods/accounts and their remaining balances calculated from recorded items.
 - **Transaction recording & filtering**: Add, edit, sort, and delete income and expense entries with built-in input validation (including past date/time checks) and filtering by category and payment method.
-- **Local AI embeddings with Ollama**: Generates 128-dimensional embeddings locally via [Ollama](https://ollama.com/) (`qwen3-embedding:8b`) when saving items and appends labeled vectors for training.
+- **Local AI embeddings with Ollama**: Generates 128-dimensional embeddings locally via [Ollama](https://ollama.com/) (`qwen3-embedding:8b`) when saving records and appends labeled item vectors for training.
 - **Optional ONNX category suggestion**: When a trained `model.onnx` file is present, MenMen reorders category suggestions as you type an item name using ML.NET and ONNX Runtime.
 - **Background engine lifecycle**: Coordinates with a local Python background engine (`men-men-engine-tayra`) on launch and exit using a named mutex and stop event.
+- **Built-in Voice Guide**: Plays optional debounced `.wav` audio cues (currently `ja-JP`) for annotated controls, configurable with device selection in **Settings**.
 - **Dependency transparency**: Displays SPDX package and license metadata on the **About** page using `DemaConsulting.SpdxModel`.
-- **Native Windows 11 UI**: Uses WinUI with Mica backdrop, native `TableView` controls, and built-in theme resources.
+- **Native Windows 11 UI**: Uses WinUI with Mica backdrop, native `TableView` and `Chart` controls, Community Toolkit `SettingsCard`/`SettingsExpander`, and built-in theme resources.
 
 ## Requirements
 
@@ -75,12 +81,16 @@ Pre-built releases are distributed as signed **MSIX** packages signed with a sel
 
 After launching MenMen, use the left navigation pane to move between pages:
 
-- **Home** *(placeholder)*
+- **Home** (`ホーム`)
 - **Categories** (`分類`)
 - **Financial Statuses** (`残高一覧`)
 - **Items** (`項目`)
-- **About**
-- **Settings** *(placeholder)*
+- **About** (`情報`)
+- **Settings** (`設定`)
+
+### Home Dashboard
+
+The **Home** page renders a weekly cash-flow line chart (`収支の経過`) comparing **Income** (`収入`) and **Expense** (`支出`) totals week by week (starting Sunday) across the current calendar year. Click **Load / Sync** (`同期`) to recalculate the chart on demand.
 
 ### Financial Statuses (Payment Methods)
 
@@ -89,12 +99,14 @@ After launching MenMen, use the left navigation pane to move between pages:
 3. Select an existing row and click **Invoke** to edit it, or use **Remove** (with confirmation flyout) to delete it.
 4. The table displays each entry's `Id`, `Name`, and `Remainder` (balance).
 
-### Categories
+### Categories & Budgets
 
 1. Open **Categories**.
-2. Switch between **Expense** and **Income** using the selector bar at the top.
-3. Click **Add** to create a category, enter a name, and click **Save**.
-4. Select an existing row and click **Invoke** to inspect or update it. Parent/child relationships are shown in the hierarchical table view (`Parent` and `Name` columns).
+2. Switch between **Expense** (`支出`) and **Income** (`収入`) using the selector bar at the top (defaults to **Income**).
+3. To create a **child category**, select its parent row in the table before clicking **Add**. Leave nothing selected to create a top-level category.
+4. Click **Add** (or select a row and click **Invoke** to edit an existing category), enter a **Name** (`名称`) and **Budget** (`予算`), and click **Save** (`保存`).
+   - **Budget validation**: The budget must have a numeric value and be greater than or equal to the sum of the budgets of its child categories.
+5. The hierarchical table displays `Id`, `Name`, `Budget` (`予算`), and `Actual` (`実績` / `TotalAmount`), where `Actual` sums items from the past month (`DateTime > DateTime.Now.AddMonths(-1)`) plus all child category totals recursively. Column sorting and resizing are currently disabled on this table.
 
 ### Items (Income & Expenses)
 
@@ -108,6 +120,13 @@ After launching MenMen, use the left navigation pane to move between pages:
    - **Name**: Enter the item description. When `model.onnx` is present, changing the name triggers category reordering suggestions.
    - **Amount**: Non-negative numeric value.
 5. Click **Save** to generate an embedding via Ollama, persist the item to SQLite, append a labeled training record to `data.jsonl`, and update `config.json`. Use **Delete** to soft-delete an item.
+
+### Settings
+
+Open **Settings** (`設定`) to configure:
+
+- **Database file location** (`データベースファイルの場所`): Pick a custom `.db` or `.sqlite3` database file (applied on the next launch).
+- **Voice Guide** (`音声読み上げ`): Enable or disable spoken `.wav` button cues, choose a Windows audio output device, and refresh the available device list.
 
 ### Local AI & Background Engine
 
@@ -126,7 +145,7 @@ Open **About** to view the bundled SPDX document (`Tayra-Sakurai_MenMen.json`) l
 Application data is stored locally across two locations:
 
 - **SQLite database & Python runtime**: Inside the packaged app's `ApplicationData.GetDefault().LocalFolder`:
-  - `Purirun.sqlite3` — main EF Core SQLite database (migrated automatically on startup).
+  - `Purirun.sqlite3` — default EF Core SQLite database (migrated automatically on startup; overridable via **Settings**).
   - `python\` — extracted CPython 3.15.3 runtime.
   - `project\` — copied `requirements.txt` and `men_men_engine*.log` logs.
 - **Shared ML & configuration files**: Resolved by `Purirun.Configs.PathsConfig` (created automatically on first launch) using the following environment variables, falling back to `%USERPROFILE%\Documents\MenMen`:
@@ -146,10 +165,11 @@ The solution (`MenMen.slnx`) contains two projects targeting `net11.0-windows10.
 
 | Path | Description |
 | --- | --- |
-| `MenMen/` | WinUI desktop application (XAML pages, navigation, localization `.resw` files, background engine manager, SPDX dependency view). |
-| `Purirun/` | Core class library containing EF Core context and migrations, models, MVVM ViewModels, messenger contracts, validation attributes, and Ollama/ONNX ML services. See [`Purirun/README.md`](./Purirun/README.md) for library API and DI setup details. |
+| `MenMen/` | WinUI desktop application (XAML pages, navigation, localization `.resw` files, Voice Guide services, background engine manager, SPDX dependency view). |
+| `Purirun/` | Core class library containing EF Core context and migrations, models (including category budgets and rolling totals), MVVM ViewModels, messenger contracts, validation attributes, and Ollama/ONNX ML services. See [`Purirun/README.md`](./Purirun/README.md) for library API and DI setup details. |
+| `docs/` | Docusaurus documentation and development blog site (`docs/docs.esproj`). See [`docs/README.md`](./docs/README.md) to run or build locally. |
 | `nuget.config` | NuGet feed configuration (`nuget.org` and `CommunityToolkit-Labs` for `CommunityToolkit.Labs.*` packages). |
-| `.github/workflows/` | CI workflows (`codeql.yml`, `commit_check.yml`, `issue_labeling.yml`, `release.yml`). |
+| `.github/workflows/` | CI workflows (`codeql.yml`, `commit_check.yml`, `githubpages.yml`, `issue_labeling.yml`, `release.yml`). |
 
 ## Development & Building from Source
 

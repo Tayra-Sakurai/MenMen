@@ -4,24 +4,27 @@ sidebar_position: 3
 
 # Categories
 
-The **Categories** page (`分類`) lets you organize income and expense transactions into a hierarchy of categories and subcategories.
+The **Categories** page (`分類`) lets you organize income and expense transactions into a hierarchy of categories and subcategories, assign budgets, and compare those budgets against rolling past-month actual totals.
 
 ## Switching Between Income and Expense
 
 Use the selector bar at the top of the page to switch between:
 
 - **Expense** (`支出`)
-- **Income** (`収入`)
+- **Income** (`収入`) — selected by default when opening the page.
 
 The list reloads automatically to show only categories of the selected type.
 
 ## Understanding the Hierarchical Table
 
+Parent/child hierarchy is displayed directly inside the `TableView` (via `TableViewSource.ParentBy`). Column sorting and resizing are currently disabled on this table.
+
 | Column | UI Label (`ja-JP`) | Description |
 | --- | --- | --- |
 | **Id** | 番号 | Unique internal identifier. |
-| **Parent** | 親分類 | Name of the parent category (empty for top-level categories). Click the column header to cycle sorting (ascending, descending, none). |
-| **Name** | 名称 | Category name. Click the column header to cycle sorting. |
+| **Name** | 名称 | Category name within the hierarchy. |
+| **Budget** | 予算 | Target budget configured for the category. |
+| **Actual** | 実績 | Rolling total over the past month (`DateTime > DateTime.Now.AddMonths(-1)`), summing this category's items (`PositiveAmount`) plus all child category totals recursively. |
 
 ## Adding a Top-Level or Child Category
 
@@ -29,19 +32,21 @@ The list reloads automatically to show only categories of the selected type.
 2. If you want to create a **child category**, select its parent row in the table first. (Leave nothing selected to create a top-level category.)
 3. Click **Add** (`追加`).
 4. Enter a required name in the **Name** (`名称`) text box.
-5. Click **Save** (`保存`).
+5. Enter a numeric value in the **Budget** (`予算`) number box.
+   - **Budget validation**: The budget must have a value and must be greater than or equal to the sum of the budgets of its child categories.
+6. Click **Save** (`保存`).
 
 When saving, MenMen:
 
 1. Generates a 128-dimensional embedding via Ollama.
-2. Stores the category in SQLite.
+2. Stores the category and its budget in SQLite.
 3. Updates `config.json` with the current list of category class IDs (`Classes` and `NumCategories`) for machine-learning training.
 
 ## Editing a Category
 
 1. Select a category row in the table.
-2. Click **Invoke / Select** (`選択`) to load it into the **Name** editor.
-3. Change the name and click **Save** (`保存`).
+2. Click **Invoke / Select** (`選択`) to load its **Name** and **Budget** into the editor below the table.
+3. Update the name and/or budget (ensuring the budget remains at least equal to the sum of any child categories' budgets) and click **Save** (`保存`).
 
 ## Reloading Categories
 

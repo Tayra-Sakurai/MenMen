@@ -2,7 +2,7 @@
 
 Purirun is the core data-access, MVVM, and machine-learning class library that powers [MenMen](https://github.com/Tayra-Sakurai/MenMen), a local-first personal finance application built with .NET 11, Windows App SDK, and WinUI.
 
-This README is also packed as the NuGet package README for `Purirun` (`1.0.0-beta.2`).
+This README is also packed as the NuGet package README for `Purirun` (`1.0.0-beta.5`).
 
 ## Table of Contents
 
@@ -20,8 +20,8 @@ This README is also packed as the NuGet package README for `Purirun` (`1.0.0-bet
 
 ## Features
 
-- **SQLite Persistence with EF Core**: `PurirunContext` manages `Categories`, `FinancialStatuses`, and `Items` with automatic `float[]` ↔ `byte[]` embedding vector conversion (`VectorConverter`), global soft-delete query filters (`!IsDeleted`), and logical deletion in `SaveChanges` / `SaveChangesAsync`.
-- **MVVM ViewModels & Messaging**: Ready-to-use `CommunityToolkit.Mvvm` ViewModels for listing, filtering, creating, editing, validating, and deleting categories, financial statuses (payment methods), and transaction items, coordinated through strongly-typed `WeakReferenceMessenger` messages.
+- **SQLite Persistence with EF Core**: `PurirunContext` manages `Categories` (including `Budget` and hierarchical parent/child links), `FinancialStatuses`, and `Items` with automatic `float[]` ↔ `byte[]` embedding vector conversion (`VectorConverter`), global soft-delete query filters (`!IsDeleted`), and logical deletion in `SaveChanges` / `SaveChangesAsync`.
+- **MVVM ViewModels & Messaging**: Ready-to-use `CommunityToolkit.Mvvm` ViewModels for weekly cash-flow aggregation (`HomeViewModel`), listing, filtering, creating, editing, validating, and deleting categories (including `Budget` validation against child category totals and recursive `TotalAmount` loading over the past month), financial statuses (payment methods), and transaction items, coordinated through strongly-typed `WeakReferenceMessenger` messages.
 - **Validation Attributes**: Custom `DataAnnotations` attributes (`DatePastAttribute`, `TimePastAttribute`) ensuring combined date/time entries are in the past.
 - **Embedding & ONNX ML Integration**:
   - `PurirunDataEntryService` (`IDataEntryService`) generates text embeddings via `Microsoft.Extensions.AI` (`IEmbeddingGenerator<string, Embedding<float>>`), appends labeled vectors to `data.jsonl`, and updates category metadata in `config.json`.
@@ -89,6 +89,7 @@ if (File.Exists(PathsConfig.OnnxFilePath))
 
 services.AddSingleton<IDataEntryService, PurirunDataEntryService>();
 
+services.AddTransient<HomeViewModel>();
 services.AddTransient<CategoriesViewModel>();
 services.AddTransient<CategoryViewModel>();
 services.AddTransient<FinancialStatusesViewModel>();
@@ -167,7 +168,7 @@ dotnet ef migrations add <MigrationName> --project Purirun/Purirun.csproj
 | `Purirun.Messages` | `CategoryInvokedMessage`, `CategoryUpdatedMessage`, `FinancialStatusInvokedMessage`, `FinancialStatusRemovedMessage`, `FinancialStatusUpdatedMessage`, `IsExpenseChangedMessage`, `ItemInvokedMessage`, `ItemUpdatedMessage` |
 | `Purirun.ML` | `IDataEntryService`, `PurirunDataEntryService`, `IMachineLearningService<TKey, TData>`, `PurirunMachineLearningService`, `OnnxModelLoader` |
 | `Purirun.Models` | `ModelBase`, `Category`, `FinancialStatus`, `Item`, `ItemCategory`, `OnnxInput`, `OnnxOutput` |
-| `Purirun.ViewModels` | `CategoriesViewModel`, `CategoryViewModel`, `FinancialStatusesViewModel`, `FinancialStatusViewModel`, `ItemsViewModel`, `ItemViewModel` |
+| `Purirun.ViewModels` | `HomeViewModel`, `CategoriesViewModel`, `CategoryViewModel`, `FinancialStatusesViewModel`, `FinancialStatusViewModel`, `ItemsViewModel`, `ItemViewModel` |
 
 ## Building
 

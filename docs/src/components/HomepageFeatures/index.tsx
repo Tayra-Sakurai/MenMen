@@ -27,7 +27,8 @@ const FeatureList: FeatureItem[] = [
     description: (
       <>
         Follow weekly income and expense trends on the Home chart, track payment
-        method balances, and organize items with hierarchical categories.
+        method balances, and organize items with hierarchical categories and
+        budgets.
       </>
     ),
   },

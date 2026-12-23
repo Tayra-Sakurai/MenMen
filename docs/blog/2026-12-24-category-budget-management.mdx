@@ -1,0 +1,39 @@
+---
+slug: category-budget-management
+title: Introducing Category Budgets and Rolling Actual Totals
+authors: [tayra]
+tags: [winui, architecture, announcement]
+---
+
+MenMen **`1.0.0-beta.5`** (manifest version **`1.0.0.7`**) introduces **category budget management**, letting you set a budget for each income or expense category and compare it directly against rolling past-month actual totals in the hierarchical **Categories** view.
+
+{/* truncate */}
+
+## New `Budget` Column & EF Core Migration
+
+`Purirun.Models.Category` now stores a `Budget` value (`double`, defaulting to `0`), backed by the `AddBugetColumn` EF Core migration on the `Categories` table. As with earlier schema changes, MenMen applies the migration automatically when launching against your local SQLite database.
+
+## Recursive Rolling Past-Month Totals (`Actual`)
+
+Alongside `Budget` (`予算`), the **Categories** page (`分類`) now shows an **Actual** (`実績`) column powered by `Category.TotalAmount`. It calculates:
+
+- All active items in the category dated within the past month (`DateTime > DateTime.Now.AddMonths(-1)`), summed using `PositiveAmount`.
+- Plus the `TotalAmount` of every child category recursively.
+
+To support this accurately, `CategoriesViewModel.LoadAsync()` walks the category hierarchy with a stack to load each category's `Children` and `Items` collections.
+
+## Hierarchical Budget Validation
+
+The **Categories** editor now includes a `NumberBox` bound to `CategoryViewModel.Budget` alongside **Name**. Custom validation (`ValidateBudget`) checks that:
+
+- A numeric budget value is provided.
+- The budget is **greater than or equal to** the sum of the budgets of its child categories.
+
+When validation fails, the **Save** (`保存`) button stays disabled until the budget satisfies the rule.
+
+## Simplified Table Layout
+
+To keep the focus on names, budgets, and actuals inside the expandable hierarchy (`TableViewSource.ParentBy`), the **Categories** table now shows **Id** (`番号`), **Name** (`名称`), **Budget** (`予算`), and **Actual** (`実績`). The separate `Parent` column was removed, and column sorting is currently disabled on this table.
+
+Read the updated [Categories guide](/docs/using-menmen/categories) for step-by-step instructions.
+

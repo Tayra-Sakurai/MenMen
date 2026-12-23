@@ -52,7 +52,7 @@ const QuickLinks: QuickLinkItem[] = [
   {
     title: 'Everyday Usage',
     description:
-      'Learn how to view weekly trends, manage payment methods and categories, record items, and adjust settings.',
+      'Learn how to view weekly trends, manage payment methods, categories, and budgets, record items, and adjust settings.',
     to: '/docs/using-menmen/items',
     label: 'Explore the Guide',
   },
