@@ -223,6 +223,11 @@ namespace Purirun.ViewModels
 
             foreach (Category category in categories1)
                 Categories.Add(category);
+
+            IEnumerable<Category> categories2 = categories.Except(categories1);
+
+            foreach (Category category in categories2)
+                Categories.Add(category);
         }
 
         [RelayCommand(AllowConcurrentExecutions = false, CanExecute = nameof(CanSave))]

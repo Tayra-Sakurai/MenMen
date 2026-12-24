@@ -96,9 +96,6 @@
     <ProjectReference Include="..\Purirun\Purirun.csproj" />
   </ItemGroup>
   <ItemGroup>
-    <Content Update="Assets\Metadata\Tayra-Sakurai_MenMen.json">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
     <Content Update="Assets\PythonModule\requirements.txt">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
