@@ -90,6 +90,7 @@
                         PropertyName="Name"
                         NotifyDataErrorInfo="{x:Bind categoryViewModel}">
                         <TextBox
+                            vg:VoiceGuide.VoiceGuideKey="CategoryNameI"
                             Text="{x:Bind categoryViewModel.Name, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                             x:Uid="/InputResources/Name" />
                     </controls:ValidationControl>
@@ -97,6 +98,7 @@
                         PropertyName="Budget"
                         NotifyDataErrorInfo="{x:Bind categoryViewModel}">
                         <NumberBox
+                            vg:VoiceGuide.VoiceGuideKey="BudgetI"
                             Value="{x:Bind categoryViewModel.Budget, Mode=TwoWay}"
                             x:Uid="/InputResources/Budget" />
                     </controls:ValidationControl>
@@ -112,7 +114,7 @@
                     Command="{x:Bind viewModel.LoadCommand}"
                     Icon="Sync" />
                 <AppBarButton
-                    vg:VoiceGuide.VoiceGuideKey="Detail"
+                    vg:VoiceGuide.VoiceGuideKey="Invoke"
                     x:Uid="/ButtonResources/Invoke"
                     Command="{x:Bind viewModel.InvokeCommand}"
                     Icon="More" />

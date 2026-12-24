@@ -7,6 +7,7 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:controls="using:MenMen.Templates"
+    xmlns:vg="using:MenMen.VoiceGuides"
     mc:Ignorable="d">
 
     <Grid Padding="24,16" RowSpacing="24">
@@ -39,6 +40,7 @@
                                         PropertyName="Date"
                                         NotifyDataErrorInfo="{x:Bind viewModel}">
                                         <CalendarDatePicker
+                                            vg:VoiceGuide.VoiceGuideKey="DateI"
                                             x:Uid="/InputResources/Date"
                                             Date="{x:Bind viewModel.Date, Mode=TwoWay}" />
                                     </controls:ValidationControl>
@@ -46,6 +48,7 @@
                                         PropertyName="Time"
                                         NotifyDataErrorInfo="{x:Bind viewModel}">
                                         <TimePicker
+                                            vg:VoiceGuide.VoiceGuideKey="TimeI"
                                             x:Uid="/InputResources/Time"
                                             SelectedTime="{x:Bind viewModel.Time, Mode=TwoWay}" />
                                     </controls:ValidationControl>
@@ -54,6 +57,7 @@
                                     PropertyName="Category"
                                     NotifyDataErrorInfo="{x:Bind viewModel}">
                                     <ComboBox
+                                        vg:VoiceGuide.VoiceGuideKey="CategoryC"
                                         DisplayMemberPath="Name"
                                         ItemsSource="{x:Bind viewModel.Categories}"
                                         x:Uid="/InputResources/Category"
@@ -63,6 +67,7 @@
                                     PropertyName="PaymentMethod"
                                     NotifyDataErrorInfo="{x:Bind viewModel}">
                                     <ComboBox
+                                        vg:VoiceGuide.VoiceGuideKey="PaymentMethodC"
                                         DisplayMemberPath="Name"
                                         ItemsSource="{x:Bind viewModel.PaymentMethods}"
                                         x:Uid="/InputResources/PaymentMethod"
@@ -72,6 +77,7 @@
                                     PropertyName="Name"
                                     NotifyDataErrorInfo="{x:Bind viewModel}">
                                     <TextBox
+                                        vg:VoiceGuide.VoiceGuideKey="ItemNameI"
                                         Text="{x:Bind viewModel.Name, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                         x:Uid="/InputResources/ItemName" />
                                 </controls:ValidationControl>
@@ -79,6 +85,7 @@
                                     PropertyName="Amount"
                                     NotifyDataErrorInfo="{x:Bind viewModel}">
                                     <NumberBox
+                                        vg:VoiceGuide.VoiceGuideKey="AmountI"
                                         Value="{x:Bind viewModel.Amount, Mode=TwoWay}"
                                         x:Uid="/InputResources/Amount" />
                                 </controls:ValidationControl>
@@ -91,20 +98,24 @@
                     Grid.Row="1"
                     DefaultLabelPosition="Bottom">
                     <AppBarButton
+                        vg:VoiceGuide.VoiceGuideKey="Save"
                         Icon="Save"
                         x:Uid="/ButtonResources/Save"
                         Command="{x:Bind viewModel.SaveCommand}" />
                     <AppBarButton
+                        vg:VoiceGuide.VoiceGuideKey="Delete"
                         Icon="Delete"
                         x:Uid="/ButtonResources/Delete">
                         <AppBarButton.Flyout>
                             <Flyout>
                                 <StackPanel>
                                     <TextBlock
+                                        vg:VoiceGuide.VoiceGuideKey="DeleteMessage"
                                         Style="{ThemeResource BaseTextBlockStyle}"
                                         TextWrapping="WrapWholeWords"
                                         x:Uid="/ButtonResources/DeleteMsg" />
                                     <Button
+                                        vg:VoiceGuide.VoiceGuideKey="DeleteCfm"
                                         Style="{ThemeResource AccentButtonStyle}"
                                         x:Uid="/ButtonResources/DeleteCfm"
                                         Command="{x:Bind viewModel.RemoveCommand}" />

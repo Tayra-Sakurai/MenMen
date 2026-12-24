@@ -8,6 +8,7 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:controls="using:CommunityToolkit.WinUI.Controls"
     xmlns:ui="using:CommunityToolkit.WinUI"
+    xmlns:vg="using:MenMen.VoiceGuides"
     mc:Ignorable="d">
 
     <Grid Padding="24,16,24,16" RowSpacing="24">
@@ -22,6 +23,7 @@
                     HeaderIcon="{ui:FontIcon Glyph=&#xE83B;}"
                     x:Uid="/SettingsResources/DbPath">
                     <Button
+                        vg:VoiceGuide.VoiceGuideKey="PickAFile"
                         Command="{x:Bind viewModel.GetDbFileCommand}"
                         Style="{ThemeResource AccentButtonStyle}"
                         x:Uid="/ButtonResources/PickAFile" />
@@ -34,12 +36,14 @@
                         <controls:SettingsCard
                             x:Uid="/SettingsResources/VoiceGuideEnabled">
                             <ToggleSwitch
+                                vg:VoiceGuide.VoiceGuideKey="AudioGuideS"
                                 x:Uid="/InputResources/EnabledSwitch"
                                 IsOn="{x:Bind viewModel.VoiceGuideEnabled, Mode=TwoWay}" />
                         </controls:SettingsCard>
                         <controls:SettingsCard
                             x:Uid="/SettingsResources/VoiceGuideDevice">
                             <ComboBox
+                                vg:VoiceGuide.VoiceGuideKey="AudioDeviceC"
                                 ItemsSource="{x:Bind viewModel.DeviceInformation}"
                                 SelectedItem="{x:Bind viewModel.Device, Mode=TwoWay}"
                                 DisplayMemberPath="Name" />
@@ -47,6 +51,7 @@
                         <controls:SettingsCard
                             x:Uid="/SettingsResources/VoiceGuideListUpdate">
                             <Button
+                                vg:VoiceGuide.VoiceGuideKey="Update"
                                 x:Uid="/ButtonResources/Update"
                                 Style="{ThemeResource AccentButtonStyle}"
                                 Command="{x:Bind viewModel.LoadCommand}" />

@@ -9,6 +9,7 @@
     xmlns:tabular="using:Microsoft.UI.Xaml.Controls.Tabular"
     xmlns:models="using:Purirun.Models"
     xmlns:controls="using:MenMen.Templates"
+    xmlns:vg="using:MenMen.VoiceGuides"
     mc:Ignorable="d">
 
     <Grid Padding="24,16" RowSpacing="24">
@@ -55,6 +56,7 @@
                             PropertyName="Name"
                             NotifyDataErrorInfo="{x:Bind financialStatusViewModel}">
                             <TextBox
+                                vg:VoiceGuide.VoiceGuideKey="PaymentMethodNameI"
                                 Text="{x:Bind financialStatusViewModel.Name, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                 x:Uid="/InputResources/Name" />
                         </controls:ValidationControl>
@@ -65,26 +67,33 @@
                     Grid.Row="2"
                     DefaultLabelPosition="Bottom">
                     <AppBarButton
+                        vg:VoiceGuide.VoiceGuideKey="Load"
                         Icon="Sync"
                         x:Uid="/ButtonResources/Load"
                         Command="{x:Bind financialStatusesViewModel.LoadCommand}" />
                     <AppBarButton
+                        vg:VoiceGuide.VoiceGuideKey="Invoke"
                         Icon="More"
                         x:Uid="/ButtonResources/Invoke"
                         Command="{x:Bind financialStatusesViewModel.InvokeCommand}" />
                     <AppBarButton
+                        vg:VoiceGuide.VoiceGuideKey="Add"
                         Icon="Add"
                         x:Uid="/ButtonResources/Add"
                         Command="{x:Bind financialStatusesViewModel.AddCommand}" />
                     <AppBarSeparator />
                     <AppBarButton
+                        vg:VoiceGuide.VoiceGuideKey="Delete"
                         Icon="Delete"
                         x:Uid="/ButtonResources/Remove">
                         <AppBarButton.Flyout>
                             <Flyout>
                                 <StackPanel>
-                                    <TextBlock x:Uid="/ButtonResources/DeleteMsg" />
+                                    <TextBlock
+                                        vg:VoiceGuide.VoiceGuideKey="DeleteMessage"
+                                        x:Uid="/ButtonResources/DeleteMsg" />
                                     <Button
+                                        vg:VoiceGuide.VoiceGuideKey="DeleteCfm"
                                         Style="{ThemeResource AccentButtonStyle}"
                                         x:Uid="/ButtonResources/DeleteCfm"
                                         Command="{x:Bind financialStatusViewModel.RemoveCommand}" />
@@ -93,6 +102,7 @@
                         </AppBarButton.Flyout>
                     </AppBarButton>
                     <AppBarButton
+                        vg:VoiceGuide.VoiceGuideKey="Save"
                         Icon="Save"
                         x:Uid="/ButtonResources/Save"
                         Command="{x:Bind financialStatusViewModel.SaveCommand}" />

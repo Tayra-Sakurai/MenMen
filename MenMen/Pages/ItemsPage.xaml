@@ -8,6 +8,7 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:models="using:Purirun.Models"
     xmlns:tabular="using:Microsoft.UI.Xaml.Controls.Tabular"
+    xmlns:vg="using:MenMen.VoiceGuides"
     mc:Ignorable="d">
 
     <Grid Padding="24,16" RowSpacing="24">
@@ -111,11 +112,13 @@
                         </Grid.ColumnDefinitions>
 
                         <ComboBox
+                            vg:VoiceGuide.VoiceGuideKey="CategoryC"
                             DisplayMemberPath="Name"
                             ItemsSource="{x:Bind viewModel.Categories}"
                             SelectedItem="{x:Bind viewModel.Category, Mode=TwoWay}"
                             x:Uid="/InputResources/Category" />
                         <ComboBox
+                            vg:VoiceGuide.VoiceGuideKey="PaymentMethodC"
                             DisplayMemberPath="Name"
                             Grid.Column="1"
                             x:Uid="/InputResources/PaymentMethod"
@@ -129,18 +132,22 @@
                     Grid.Row="2"
                     DefaultLabelPosition="Bottom">
                     <AppBarButton
+                        vg:VoiceGuide.VoiceGuideKey="Load"
                         x:Uid="/ButtonResources/Load"
                         Icon="Sync"
                         Command="{x:Bind viewModel.LoadCommand}" />
                     <AppBarButton
+                        vg:VoiceGuide.VoiceGuideKey="Add"
                         x:Uid="/ButtonResources/Add"
                         Icon="Add"
                         Command="{x:Bind viewModel.AddCommand}" />
                     <AppBarButton
+                        vg:VoiceGuide.VoiceGuideKey="Invoke"
                         x:Uid="/ButtonResources/Invoke"
                         Icon="More"
                         Command="{x:Bind viewModel.InvokeCommand}" />
                     <AppBarButton
+                        vg:VoiceGuide.VoiceGuideKey="Filter"
                         x:Uid="/ButtonResources/Filter"
                         Icon="Filter"
                         Command="{x:Bind viewModel.FilterCommand}" />
