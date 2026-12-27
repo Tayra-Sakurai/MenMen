@@ -89,7 +89,7 @@
     <PackageReference Include="Microsoft.ML.OnnxTransformer" Version="6.0.0" />
     <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.28000.3231" />
     <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.7.1-experimental" />
-    <PackageReference Include="Microsoft.Windows.SDK.BuildTools.WinApp" Version="0.8.0" />
+    <PackageReference Include="Microsoft.Windows.SDK.BuildTools.WinApp" Version="0.9.0" />
     <PackageReference Include="OllamaSharp" Version="5.5.7" />
   </ItemGroup>
   <ItemGroup>
