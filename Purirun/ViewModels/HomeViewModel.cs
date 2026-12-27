@@ -5,6 +5,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Microsoft.EntityFrameworkCore;
 using Purirun.Contexts;
+using Purirun.ML;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -12,10 +13,12 @@ using System.Text;
 namespace Purirun.ViewModels
 {
     public partial class HomeViewModel(
-        IDbContextFactory<PurirunContext> dbContextFactory)
+        IDbContextFactory<PurirunContext> dbContextFactory,
+        IDataEntryService dataEntryService)
         : ObservableObject
     {
         private readonly IDbContextFactory<PurirunContext> dbContextFactory = dbContextFactory;
+        private readonly IDataEntryService dataEntryService = dataEntryService;
 
         [ObservableProperty]
         public partial double[] ExpensesPerWeek { get; set; } = Array.Empty<double>();
@@ -30,6 +33,7 @@ namespace Purirun.ViewModels
         [RelayCommand(AllowConcurrentExecutions = false)]
         public async Task LoadAsync()
         {
+            await dataEntryService.InitializeDataFileAsync();
             using PurirunContext purirunContext = await dbContextFactory.CreateDbContextAsync();
 
             DateTimeOffset now = DateTimeOffset.Now;

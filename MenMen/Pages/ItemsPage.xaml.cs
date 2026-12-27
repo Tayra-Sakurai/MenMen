@@ -11,6 +11,7 @@ using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Navigation;
 using Purirun.Messages;
+using Purirun.ML;
 using Purirun.Models;
 using Purirun.ViewModels;
 using System;
@@ -58,9 +59,11 @@ namespace MenMen.Pages
         {
             base.OnNavigatedTo(e);
 
+            IDataEntryService dataEntryService = Ioc.Default.GetRequiredService<IDataEntryService>();
+            await dataEntryService.InitializeDataFileAsync();
+
             viewModel = Ioc.Default.GetRequiredService<ItemsViewModel>();
             viewModel.IsExpense = false;
-            await viewModel.LoadAsync();
 
             WeakReferenceMessenger.Default.Register(this);
         }

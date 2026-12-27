@@ -11,5 +11,6 @@ namespace Purirun.ML
     {
         Task AddBatchAsync(int category, string data, CancellationToken cancellationToken = default);
         Task UpdateConfigAsync(CancellationToken cancellationToken = default);
+        Task InitializeDataFileAsync();
     }
 }

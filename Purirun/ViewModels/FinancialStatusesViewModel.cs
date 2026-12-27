@@ -7,6 +7,7 @@ using CommunityToolkit.Mvvm.Messaging;
 using Microsoft.EntityFrameworkCore;
 using Purirun.Contexts;
 using Purirun.Messages;
+using Purirun.ML;
 using Purirun.Models;
 using System;
 using System.Collections.Generic;
@@ -15,15 +16,10 @@ using System.Text;
 
 namespace Purirun.ViewModels
 {
-    public partial class FinancialStatusesViewModel : ObservableRecipient, IRecipient<FinancialStatusRemovedMessage>, IRecipient<FinancialStatusUpdatedMessage>
+    public partial class FinancialStatusesViewModel(IDbContextFactory<PurirunContext> dbContextFactory, IDataEntryService dataEntryService) : ObservableRecipient(), IRecipient<FinancialStatusRemovedMessage>, IRecipient<FinancialStatusUpdatedMessage>
     {
-        private readonly IDbContextFactory<PurirunContext> dbContextFactory;
-
-        public FinancialStatusesViewModel(IDbContextFactory<PurirunContext> dbContextFactory)
-            : base()
-        {
-            this.dbContextFactory = dbContextFactory;
-        }
+        private readonly IDbContextFactory<PurirunContext> dbContextFactory = dbContextFactory;
+        private readonly IDataEntryService dataEntryService = dataEntryService;
 
         public ObservableCollection<FinancialStatus> FinancialStatuses { get; } = [];
 
@@ -34,6 +30,8 @@ namespace Purirun.ViewModels
         [RelayCommand(AllowConcurrentExecutions = false)]
         public async Task LoadAsync()
         {
+            await dataEntryService.InitializeDataFileAsync();
+
             FinancialStatuses.Clear();
             using PurirunContext context = await dbContextFactory.CreateDbContextAsync();
 

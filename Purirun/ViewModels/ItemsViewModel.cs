@@ -7,6 +7,7 @@ using CommunityToolkit.Mvvm.Messaging;
 using Microsoft.EntityFrameworkCore;
 using Purirun.Contexts;
 using Purirun.Messages;
+using Purirun.ML;
 using Purirun.Models;
 using System;
 using System.Collections.Generic;
@@ -28,8 +29,8 @@ namespace Purirun.ViewModels
             get => field;
             set
             {
-                SetProperty(ref field, value);
-                LoadAsync().Wait();
+                if (SetProperty(ref field, value))
+                    LoadAsync().GetAwaiter().GetResult();
             }
         }
 

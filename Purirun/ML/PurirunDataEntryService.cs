@@ -72,5 +72,29 @@ namespace Purirun.ML
         {
             await AddBatchAction(category, data).WaitAsync(cancellationToken);
         }
+
+        public async Task InitializeDataFileAsync()
+        {
+            await UpdateConfigAsync();
+
+            if (!File.Exists(PathsConfig.DataFilePath) && !File.Exists(PathsConfig.TorchFilePath))
+            {
+                using PurirunContext purirunContext = await dbContextFactory.CreateDbContextAsync();
+                List<ItemCategory> itemCategories = [];
+                await foreach (
+                    Item item in
+                    purirunContext.Items)
+                    itemCategories.Add(new()
+                    {
+                        Category = item.CategoryId,
+                        Item = item.Vector,
+                    });
+                IEnumerable<string> lines = itemCategories.Select(x => JsonSerializer.Serialize(x));
+
+                await File.AppendAllLinesAsync(
+                    PathsConfig.DataFilePath,
+                    lines);
+            }
+        }
     }
 }

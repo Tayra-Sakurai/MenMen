@@ -8,6 +8,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.ChangeTracking;
 using Purirun.Contexts;
 using Purirun.Messages;
+using Purirun.ML;
 using Purirun.Models;
 using System;
 using System.Collections.Generic;
@@ -16,9 +17,10 @@ using System.Text;
 
 namespace Purirun.ViewModels
 {
-    public partial class CategoriesViewModel(IDbContextFactory<PurirunContext> factory) : ObservableRecipient, IRecipient<CategoryUpdatedMessage>
+    public partial class CategoriesViewModel(IDbContextFactory<PurirunContext> factory, IDataEntryService dataEntryService) : ObservableRecipient(), IRecipient<CategoryUpdatedMessage>
     {
         private readonly IDbContextFactory<PurirunContext> factory = factory;
+        private readonly IDataEntryService dataEntryService = dataEntryService;
 
         public ObservableCollection<Category> Categories { get; } = [];
 
@@ -37,6 +39,8 @@ namespace Purirun.ViewModels
         [RelayCommand(AllowConcurrentExecutions = false)]
         public async Task LoadAsync()
         {
+            await dataEntryService.InitializeDataFileAsync();
+
             using PurirunContext context = await factory.CreateDbContextAsync();
 
             Categories.Clear();
