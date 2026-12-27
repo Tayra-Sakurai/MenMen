@@ -3,7 +3,7 @@
 MenMen is a local-first personal finance application for Windows 11 built with **.NET 11**, **Windows App SDK**, and **WinUI**. All financial records, text embeddings, and optional machine-learning category predictions stay on your machine.
 
 > [!NOTE]
-> Early development (pre-release `1.0.0-beta.5` / manifest version `1.0.0.7`). All core pages—**Home**, **Categories**, **Financial Statuses**, **Items**, **About**, and **Settings**—are implemented, and features continue to evolve. The default application UI is currently localized in Japanese (`ja-JP`).
+> Early development (pre-release `1.0.0-beta.6` / manifest version `1.0.0.8`). All core pages—**Home**, **Categories**, **Financial Statuses**, **Items**, **About**, and **Settings**—are implemented, and features continue to evolve. The default application UI is currently localized in Japanese (`ja-JP`).
 >
 > Full user guides and development blog posts are available on the [MenMen documentation site](https://tayra-sakurai.github.io/MenMen/).
 
@@ -38,9 +38,9 @@ MenMen is a local-first personal finance application for Windows 11 built with *
 - **Financial status tracking**: Track payment methods/accounts and their remaining balances calculated from recorded items.
 - **Transaction recording & filtering**: Add, edit, sort, and delete income and expense entries with built-in input validation (including past date/time checks) and filtering by category and payment method.
 - **Local AI embeddings with Ollama**: Generates 128-dimensional embeddings locally via [Ollama](https://ollama.com/) (`qwen3-embedding:8b`) when saving records and appends labeled item vectors for training.
-- **Optional ONNX category suggestion**: When a trained `model.onnx` file is present, MenMen reorders category suggestions as you type an item name using ML.NET and ONNX Runtime.
+- **Optional ONNX category suggestion**: When a trained `model.onnx` file is present, MenMen reorders category suggestions as you type an item name using ML.NET and ONNX Runtime, keeping any unpredicted categories appended after the predicted ones.
 - **Background engine lifecycle**: Coordinates with a local Python background engine (`men-men-engine-tayra`) on launch and exit using a named mutex and stop event.
-- **Built-in Voice Guide**: Plays optional debounced `.wav` audio cues (currently `ja-JP`) for annotated controls, configurable with device selection in **Settings**.
+- **Built-in Voice Guide**: Plays optional debounced `.wav` audio cues (currently `ja-JP`) for annotated buttons, inputs, dropdowns, switches, and confirmation prompts across **Categories**, **Financial Statuses**, **Items** (including the item editor), **About**, and **Settings**, configurable with device selection in **Settings**.
 - **Dependency transparency**: Displays SPDX package and license metadata on the **About** page using `DemaConsulting.SpdxModel`.
 - **Native Windows 11 UI**: Uses WinUI with Mica backdrop, native `TableView` and `Chart` controls, Community Toolkit `SettingsCard`/`SettingsExpander`, and built-in theme resources.
 
@@ -54,7 +54,7 @@ MenMen is a local-first personal finance application for Windows 11 built with *
   ```powershell
   ollama pull qwen3-embedding:8b
   ```
-- **Internet access (first exit only)**: When MenMen exits and launches the background engine for the first time, it installs `men-men-engine-tayra>=0.3` via `pip` into the app's local storage folder.
+- **Internet access (initial setup / upgrades)**: When MenMen exits and no engine instance is running, it installs `men-men-engine-tayra>=0.4` via `pip` into the app's local storage folder.
 
 ### Building from Source
 
@@ -117,7 +117,7 @@ The **Home** page renders a weekly cash-flow line chart (`収支の経過`) comp
    - **Date & Time**: Must be in the past (`DatePast` / `TimePast` validation).
    - **Category**: Select a category matching the item's expense/income type.
    - **Payment Method**: Select the financial status used for the transaction.
-   - **Name**: Enter the item description. When `model.onnx` is present, changing the name triggers category reordering suggestions.
+   - **Name**: Enter the item description. When `model.onnx` is present, changing the name triggers category reordering suggestions (predicted categories are placed first, followed by any remaining categories).
    - **Amount**: Non-negative numeric value.
 5. Click **Save** to generate an embedding via Ollama, persist the item to SQLite, append a labeled training record to `data.jsonl`, and update `config.json`. Use **Delete** to soft-delete an item.
 
@@ -134,7 +134,7 @@ Open **Settings** (`設定`) to configure:
 - **Category suggestions (optional)**: If `model.onnx` exists at `PathsConfig.OnnxFilePath`, MenMen loads it with ML.NET (`PredictionEnginePool<OnnxInput, OnnxOutput>`) expecting input column `"input"` and output column `"output"`.
 - **Background engine lifecycle**:
   - On startup, `MenMenEngineManager` checks for `Local\MenMenEngineMutex`, signals `Local\MenMenEngineStopEvent` if the engine is running, and waits for it to exit cleanly before opening the database.
-  - When the main window closes, if no engine instance is running, MenMen extracts the bundled CPython runtime into the app's local storage folder, installs `men-men-engine-tayra>=0.3` from `Assets/PythonModule/requirements.txt`, and runs `python -m men_men_engine_tayra`. Output and errors are written to `men_men_engine*.log` under the app's `LocalFolder\project` directory.
+  - When the main window closes, if no engine instance is running, MenMen extracts the bundled CPython runtime into the app's local storage folder, installs `men-men-engine-tayra>=0.4` from `Assets/PythonModule/requirements.txt`, and runs `python -m men_men_engine_tayra`. Output and errors are written to `men_men_engine*.log` under the app's `LocalFolder\project` directory.
 
 ### About & Dependencies
 
@@ -161,7 +161,7 @@ Application data is stored locally across two locations:
 
 ## Project Structure
 
-The solution (`MenMen.slnx`) contains two projects targeting `net11.0-windows10.0.26100.0`:
+The solution (`MenMen.slnx`) contains two .NET projects targeting `net11.0-windows10.0.26100.0`, plus the documentation site project:
 
 | Path | Description |
 | --- | --- |
@@ -195,7 +195,7 @@ gh release download --repo astral-sh/python-build-standalone --dir MenMen/Assets
 
 ### Key Dependencies
 
-- `Microsoft.WindowsAppSDK` (`2.7.1-experimental`) & `Microsoft.Windows.SDK.BuildTools.WinApp`
+- `Microsoft.WindowsAppSDK` (`2.7.1-experimental`) & `Microsoft.Windows.SDK.BuildTools.WinApp` (`0.9.0`)
 - `CommunityToolkit.Mvvm` & `CommunityToolkit.WinUI.Controls.SettingsControls`
 - `Microsoft.EntityFrameworkCore.Sqlite` (11.0.1)
 - `Microsoft.Extensions.AI` & `OllamaSharp`
@@ -204,7 +204,7 @@ gh release download --repo astral-sh/python-build-standalone --dir MenMen/Assets
 
 ## Localization & Accessibility
 
-- The default language is currently Japanese (`ja-JP`), with UI string resources stored under `MenMen/Strings/ja-JP/*.resw` and wired via `x:Uid`.
+- The default language is currently Japanese (`ja-JP`), with UI string and UI Automation (`AutomationProperties.Name` / `AutomationProperties.FullDescription`) resources stored under `MenMen/Strings/ja-JP/*.resw` and wired via `x:Uid`.
 - UI changes must follow native WinUI styling, high-contrast compatibility, keyboard navigation, and screen reader (UIA) standards. See [`ACCESSIBILITY.md`](./ACCESSIBILITY.md) for full guidelines.
 
 ## Contributing

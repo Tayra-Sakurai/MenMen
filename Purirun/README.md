@@ -2,7 +2,7 @@
 
 Purirun is the core data-access, MVVM, and machine-learning class library that powers [MenMen](https://github.com/Tayra-Sakurai/MenMen), a local-first personal finance application built with .NET 11, Windows App SDK, and WinUI.
 
-This README is also packed as the NuGet package README for `Purirun` (`1.0.0-beta.5`).
+This README is also packed as the NuGet package README for `Purirun` (`1.0.0-beta.6`).
 
 ## Table of Contents
 
@@ -25,7 +25,7 @@ This README is also packed as the NuGet package README for `Purirun` (`1.0.0-bet
 - **Validation Attributes**: Custom `DataAnnotations` attributes (`DatePastAttribute`, `TimePastAttribute`) ensuring combined date/time entries are in the past.
 - **Embedding & ONNX ML Integration**:
   - `PurirunDataEntryService` (`IDataEntryService`) generates text embeddings via `Microsoft.Extensions.AI` (`IEmbeddingGenerator<string, Embedding<float>>`), appends labeled vectors to `data.jsonl`, and updates category metadata in `config.json`.
-  - `PurirunMachineLearningService` (`IMachineLearningService<int, Item>`) scores item embeddings through an ML.NET `PredictionEnginePool<OnnxInput, OnnxOutput>` loaded from an ONNX model via `OnnxModelLoader` and `FromOnnxFile`.
+  - `PurirunMachineLearningService` (`IMachineLearningService<int, Item>`) scores item embeddings through an ML.NET `PredictionEnginePool<OnnxInput, OnnxOutput>` loaded from an ONNX model via `OnnxModelLoader` and `FromOnnxFile`. `ItemViewModel.Suggest()` reorders predicted categories first and appends any remaining categories so none are dropped.
 
 ## Requirements
 
