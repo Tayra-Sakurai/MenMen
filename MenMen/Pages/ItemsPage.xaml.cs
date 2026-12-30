@@ -64,6 +64,7 @@ namespace MenMen.Pages
 
             viewModel = Ioc.Default.GetRequiredService<ItemsViewModel>();
             viewModel.IsExpense = false;
+            await viewModel.LoadAsync();
 
             WeakReferenceMessenger.Default.Register(this);
         }
