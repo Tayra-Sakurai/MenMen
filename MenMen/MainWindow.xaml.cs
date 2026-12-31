@@ -220,7 +220,7 @@ namespace MenMen
             scriptRun.BeginErrorReadLine();
             scriptRun.BeginOutputReadLine();
 
-            // scriptRun.WaitForExit();
+            scriptRun.WaitForExit();
         }
     }
 }
