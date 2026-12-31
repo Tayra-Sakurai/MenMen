@@ -48,7 +48,7 @@ namespace Purirun.ViewModels
             List<double> incomes = [];
             List<double> expenses = [];
 
-            while (endOfWeek.Year >= now.Year)
+            while (endOfWeek >= now.AddYears(-1))
             {
                 weeks.Add(sunday);
 
