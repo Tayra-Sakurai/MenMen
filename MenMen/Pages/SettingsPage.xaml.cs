@@ -31,6 +31,15 @@ namespace MenMen.Pages
 
             viewModel = Ioc.Default.GetRequiredService<SettingsViewModel>();
             await viewModel.LoadAsync();
+
+            WeakReferenceMessenger.Default.Register(this);
+        }
+
+        protected override void OnNavigatedFrom(NavigationEventArgs e)
+        {
+            WeakReferenceMessenger.Default.UnregisterAll(this);
+
+            base.OnNavigatedFrom(e);
         }
 
         private static async Task<IStorageFile?> PickFileAsync()
