@@ -77,7 +77,7 @@ namespace Purirun.ML
         {
             await UpdateConfigAsync();
 
-            if (!File.Exists(PathsConfig.DataFilePath) && !File.Exists(PathsConfig.TorchFilePath))
+            if (!File.Exists(PathsConfig.DataFilePath))
             {
                 using PurirunContext purirunContext = await dbContextFactory.CreateDbContextAsync();
                 List<ItemCategory> itemCategories = [];
